@@ -1,8 +1,6 @@
 # Awesome Hammerspoon 2 [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 
-> A curated list of Spoons for Hammerspoon 2, the macOS automation tool scripted in JavaScript.
-
-[Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2) is extended with Spoons: plugins that people publish in their own GitHub repositories. Spoons for the original, Lua-based Hammerspoon don't work with it.
+> A directory of Spoons for [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
 
 ## Contents
 
@@ -22,7 +20,7 @@
 Every Spoon listed here installs from your Hammerspoon 2 config. Use the Spoon's name, and the repository it comes from as `source`:
 
 ```js
-hs.spoons.use("WindowSteps", { source: "treyg/hs2-spoons" })
+hs.spoons.use("SpoonName", { source: "owner/repo" })
 ```
 
 See the [Spoons guide](https://www.hammerspoon.org/2/main/js/spoons-guide.html) for hotkeys, settings and pinning a version.

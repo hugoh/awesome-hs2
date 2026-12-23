@@ -1,6 +1,6 @@
 [project]
 site_name = "Awesome Hammerspoon 2"
-site_description = "A curated list of Spoons for Hammerspoon 2, the macOS automation tool scripted in JavaScript."
+site_description = "A directory of Spoons for Hammerspoon 2."
 site_url = "https://awesome-hs2.larve.net/"
 repo_url = "https://github.com/hugoh/awesome-hs2"
 repo_name = "hugoh/awesome-hs2"
