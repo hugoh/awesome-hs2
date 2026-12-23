@@ -1,0 +1,72 @@
+[project]
+name = "awesome-hs2-tools"
+version = "0.0.0"
+description = "Maintenance tooling for the awesome-hs2 list: discovery and catalog of Hammerspoon 2 spoons"
+requires-python = ">=3.12"
+license = "CC0-1.0"
+authors = [
+  { name = "Hugo Haas" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Documentation",
+]
+
+dependencies = [
+  "httpx2>=2.10.0",
+  "rich>=13.9.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/hugoh/awesome-hs2"
+Issues = "https://github.com/hugoh/awesome-hs2/issues"
+Repository = "https://github.com/hugoh/awesome-hs2"
+
+[project.scripts]
+awesome-hs2 = "awesome_hs2_tools.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1.1",
+  "pytest-asyncio>=1.3.0",
+  "pytest-cov>=7",
+  "ruff>=0.15.20",
+  "ty>=0.0.57",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.coverage.run]
+branch = true
+source = ["src/awesome_hs2_tools"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+  "if __name__ == .__main__.:",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/awesome_hs2_tools"]
+
+[tool.pytest.ini_options]
+addopts = ["--cov", "--cov-report=term-missing"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

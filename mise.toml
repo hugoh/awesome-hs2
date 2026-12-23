@@ -1,0 +1,22 @@
+[tools]
+node = "26.15.0"
+uv = "0.13.14"
+hk = "2.16.0"
+jactionlint = "2.7.1"
+pinact = "5.0.2"
+ghalint = "1.6.0"
+gitleaks = "8.30.1"
+biome = "2.6.10"
+typos = "1.53.0"
+rumdl = "0.4.2"
+tombi = "1.12.0"
+"github:owenlamont/ryl" = "0.30.0"
+lychee = "0.24.2"
+
+[tasks.test]
+description = "Run tests"
+run = "uv run pytest"
+
+[tasks.catalog]
+description = "Sweep GitHub for spoons and refresh data/catalog.json"
+run = ["uv run awesome-hs2 catalog", "biome format --write data/"]

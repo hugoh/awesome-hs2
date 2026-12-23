@@ -1,0 +1,65 @@
+"""Find Spoons in a repository's file list, and read their spoon.json manifests.
+
+Mirrors how Hammerspoon 2 installs from a `source`: a repository is either one
+Spoon, or holds `*.spoon2` directories at its top level or in `Spoons/`.
+https://www.hammerspoon.org/2/main/js/spoons-guide.html
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Iterable
+from dataclasses import dataclass
+from typing import Any
+
+MANIFEST_RE = re.compile(r"^(?P<dir>(?:(?:Spoons/)?[^/]+/)?)spoon\.json$")
+EMAIL_RE = re.compile(r"\s*[<(]?[^\s<>()]+@[^\s<>()]+[>)]?")
+REQUIRED_FIELDS = ("name", "author", "version", "description")
+
+
+@dataclass(frozen=True)
+class SpoonLocation:
+    path: str
+    problems: tuple[str, ...]
+
+
+def find_spoons(paths: Iterable[str]) -> list[SpoonLocation]:
+    files = set(paths)
+    spoons = []
+    for file in sorted(files):
+        match = MANIFEST_RE.match(file)
+        if not match:
+            continue
+        directory = match["dir"]
+        problems = []
+        if directory and not directory.endswith(".spoon2/"):
+            problems.append("directory name does not end in .spoon2")
+        if f"{directory}init.js" not in files:
+            problems.append("init.js is missing")
+        spoons.append(SpoonLocation(path=directory.rstrip("/"), problems=tuple(problems)))
+    return spoons
+
+
+def _text(value: Any) -> str:
+    return " ".join(value.split()) if isinstance(value, str) else ""
+
+
+def parse_manifest(text: str) -> tuple[dict[str, str | None], tuple[str, ...]]:
+    """Return (manifest fields, reasons Hammerspoon 2 would refuse to load it)."""
+    try:
+        raw = json.loads(text)
+    except json.JSONDecodeError:
+        raw = None
+    is_object = isinstance(raw, dict)
+    data = raw if is_object else {}
+
+    manifest: dict[str, str | None] = {field: _text(data.get(field)) for field in REQUIRED_FIELDS}
+    if is_object:
+        problems = tuple(f"spoon.json has no valid {f}" for f in REQUIRED_FIELDS if not manifest[f])
+    else:
+        problems = ("spoon.json is not a JSON object",)
+
+    manifest["author"] = EMAIL_RE.sub("", manifest["author"] or "").strip()
+    manifest["minimum_hs_version"] = _text(data.get("minimumHSVersion")) or None
+    return manifest, problems
