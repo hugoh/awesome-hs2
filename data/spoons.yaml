@@ -135,6 +135,9 @@ hugoh/AutoCloseApps.spoon2:
 hugoh/Capture2Todoist.spoon2:
   Capture2Todoist:
     category: apps
+hugoh/ClaudeWatcher.spoon2:
+  ClaudeWatcher:
+    category: system
 hugoh/MacWatcher.spoon2:
   MacWatcher:
     category: system

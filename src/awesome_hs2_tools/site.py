@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import json
 import shutil
 from typing import Any
 
 from awesome_hs2_tools.generate import env, format_markdown
 from awesome_hs2_tools.listing import build_listing
 from awesome_hs2_tools.project import Project
-
-env.filters["js_string"] = lambda text: json.dumps(text, ensure_ascii=False)
 
 
 def render_pages(sections: list[dict[str, Any]]) -> dict[str, str]:

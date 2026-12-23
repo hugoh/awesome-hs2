@@ -32,16 +32,19 @@ def test_writes_a_home_page_linking_to_each_category():
     pages = _pages()
     assert set(pages) == {"index.md", "text.md"}
     assert "- [Clipboard & Text](text.md) (1)\n\n## Installing" in pages["index.md"]
-    assert "hs.spoons.use(" in pages["index.md"]
+    assert "Each Spoon's page has its install instructions." in pages["index.md"]
 
 
-def test_a_category_page_shows_everything_needed_to_install_a_spoon():
+def test_a_category_page_links_to_the_spoon_and_shows_its_details():
     page = _pages(minimum_hs_version="1.0.0-beta.5")["text.md"]
     assert page.startswith("# Clipboard & Text\n\n## A\n\nDoes it.\n")
-    assert '```js\nhs.spoons.use("A", { source: "x/all" })\n```\n' in page
     assert "[x/all](https://github.com/x/all/tree/HEAD/A.spoon2)" in page
     assert "by Jane" in page
     assert "Hammerspoon 2 1.0.0-beta.5 or later" in page
+
+
+def test_leaves_installing_to_each_spoons_own_instructions():
+    assert not [page for page in _pages().values() if "hs.spoons.use(" in page]
 
 
 def test_leaves_out_unknown_details():

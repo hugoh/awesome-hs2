@@ -7,7 +7,8 @@
 A Spoon qualifies if it:
 
 - is in a public GitHub repository that isn't archived;
-- installs with `hs.spoons.use("Name", { source: "owner/repo" })`, so it sits at the top of the repository, or in a `*.spoon2` directory at the top level or in `Spoons/`;
+- installs with `hs.spoons.use()`, from the repository or a release zip;
+- sits at the top of the repository, or in a `*.spoon2` directory at the top level or in `Spoons/`;
 - is useful outside its author's own configuration.
 
 To add one:

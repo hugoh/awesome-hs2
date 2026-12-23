@@ -17,13 +17,7 @@
 
 ## Installing a Spoon
 
-Every Spoon listed here installs from your Hammerspoon 2 config. Use the Spoon's name, and the repository it comes from as `source`:
-
-```js
-hs.spoons.use("SpoonName", { source: "owner/repo" })
-```
-
-See the [Spoons guide](https://www.hammerspoon.org/2/main/js/spoons-guide.html) for hotkeys, settings and pinning a version.
+Each Spoon's page has its install instructions. For how Spoons work in general, see the [Spoons guide](https://www.hammerspoon.org/2/main/js/spoons-guide.html).
 
 **Spoons run with all of Hammerspoon 2's permissions**, and being listed here is not a security review. Read the code before you install one.
 
@@ -101,6 +95,7 @@ See the [Spoons guide](https://www.hammerspoon.org/2/main/js/spoons-guide.html) 
 - [AppBadgeWatcher](https://github.com/hugoh/AppBadgeWatcher.spoon2) - Dock badge counts of chosen apps in the menu bar.
 - [AutoCloseApps](https://github.com/hugoh/AutoCloseApps.spoon2) - Quits applications that have been idle with no open windows.
 - [Caffeine](https://github.com/cmsj/Spoons2/tree/HEAD/Caffeine.spoon2) - A menubar toggle for preventing display sleep. From `cmsj/Spoons2`.
+- [ClaudeWatcher](https://github.com/hugoh/ClaudeWatcher.spoon2) - Claude Code sessions in the menu bar: waiting, busy or idle.
 - [Coffee](https://github.com/hirendra/hammerspoon2-config/tree/HEAD/Spoons/Coffee.spoon2) - Keep the Mac awake from the menubar, indefinitely or for a set duration. From `hirendra/hammerspoon2-config`.
 - [hs_countdown-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_countdown-gt.spoon2) - Countdown timer shown as a progress bar along the bottom of every screen and in the menu bar. From `dmgerman/hammer2spoons`.
 - [hs_usbc-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_usbc-gt.spoon2) - Reports what each connected USB-C cable can do, and the power, data and video links in use. From `dmgerman/hammer2spoons`.

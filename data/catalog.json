@@ -695,6 +695,21 @@
       }
     ]
   },
+  "hugoh/ClaudeWatcher.spoon2": {
+    "url": "https://github.com/hugoh/ClaudeWatcher.spoon2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "ClaudeWatcher",
+        "author": "Hugo Haas",
+        "version": "0.0.0",
+        "description": "Claude Code sessions in the menu bar: waiting, busy or idle",
+        "minimum_hs_version": "2.0.0-rc.2",
+        "path": "",
+        "problems": []
+      }
+    ]
+  },
   "hugoh/Fastmail2Todoist.spoon2": {
     "url": "https://github.com/hugoh/Fastmail2Todoist.spoon2",
     "archived": true,
