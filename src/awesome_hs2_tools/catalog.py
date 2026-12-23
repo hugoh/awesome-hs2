@@ -8,9 +8,9 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-import httpx2
+from asyncgh import GitHubClient
 
-from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic, new_client
+from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic
 from awesome_hs2_tools.manifests import SpoonLocation, find_spoons, parse_manifest
 from awesome_hs2_tools.progress import parallel_map
 
@@ -21,9 +21,7 @@ TOPICS = ("hammerspoon2", "hammerspoon2-spoon")
 type Catalog = dict[str, dict[str, Any]]
 
 
-async def _read_spoon(
-    client: httpx2.AsyncClient, repo: str, location: SpoonLocation
-) -> dict[str, Any]:
+async def _read_spoon(client: GitHubClient, repo: str, location: SpoonLocation) -> dict[str, Any]:
     manifest_path = f"{location.path}/spoon.json" if location.path else "spoon.json"
     manifest, problems = parse_manifest(await gh_file(client, repo, manifest_path))
     directory_name = (location.path or repo).rsplit("/", 1)[-1].removesuffix(".spoon2")
@@ -34,12 +32,14 @@ async def _read_spoon(
     }
 
 
-async def build_catalog(client: httpx2.AsyncClient, listed_repos: Iterable[str] = ()) -> Catalog:
+async def build_catalog(client: GitHubClient, listed_repos: Iterable[str] = ()) -> Catalog:
     """Read every repository under TOPICS, plus listed ones that dropped their topic."""
     results = await asyncio.gather(*(gh_search_topic(client, topic) for topic in TOPICS))
     repos = {repo["full_name"]: repo for found in results for repo in found}
     untagged = [name for name in listed_repos if name not in repos]
-    for repo in await asyncio.gather(*(gh_repo(client, name) for name in untagged)):
+    for repo in await parallel_map(
+        lambda name: gh_repo(client, name), untagged, description="Reading listed repositories"
+    ):
         if repo:
             repos[repo["full_name"]] = repo
 
@@ -62,7 +62,7 @@ async def build_catalog(client: httpx2.AsyncClient, listed_repos: Iterable[str] 
 
 
 async def refresh(path: Path, listed_repos: Iterable[str]) -> Catalog:
-    async with new_client() as client:
+    async with GitHubClient() as client:
         catalog = await build_catalog(client, listed_repos)
     path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return catalog

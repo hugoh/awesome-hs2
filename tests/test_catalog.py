@@ -1,7 +1,7 @@
 import json
 
-import httpx2
 import pytest
+from asyncgh import GhError
 
 from awesome_hs2_tools import catalog
 from awesome_hs2_tools.cli import main
@@ -84,12 +84,12 @@ async def test_a_broken_manifest_is_named_after_its_directory_and_flagged(github
 
 async def test_a_failed_fetch_leaves_the_existing_catalog_untouched(github, monkeypatch, tmp_path):
     async def fail(*_):
-        raise httpx2.ConnectError("down")
+        raise GhError("down")
 
     monkeypatch.setattr(catalog, "gh_paths", fail)
     path = tmp_path / "catalog.json"
     path.write_text("previous")
-    with pytest.raises(httpx2.ConnectError):
+    with pytest.raises(GhError):
         await catalog.refresh(path, [])
     assert path.read_text() == "previous"
 

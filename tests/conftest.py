@@ -1,13 +1,13 @@
 import json
 
-import httpx2
 import pytest
+from asyncgh import GitHubClient
 
 
 @pytest.fixture
 async def client():
-    """An unused-but-real AsyncClient, for functions that only pass it through to a fake fetcher."""
-    async with httpx2.AsyncClient() as c:
+    """A real but unused GitHubClient, for functions that only pass it to a fake fetcher."""
+    async with GitHubClient() as c:
         yield c
 
 

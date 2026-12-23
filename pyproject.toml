@@ -17,7 +17,7 @@ classifiers = [
 ]
 
 dependencies = [
-  "httpx2>=2.10.0",
+  "asyncgh>=2.1.0",
   "jinja2>=3.1.6",
   "pyyaml>=6.0.2",
   "rich>=13.9.4",
@@ -33,6 +33,7 @@ awesome-hs2 = "awesome_hs2_tools.cli:main"
 
 [dependency-groups]
 dev = [
+  "httpx2>=2.10.0",
   "pytest>=9.1.1",
   "pytest-asyncio>=1.3.0",
   "pytest-cov>=7",
