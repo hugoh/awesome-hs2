@@ -28,3 +28,17 @@ run = "uv run awesome-hs2 pending"
 [tasks.generate]
 description = "Render README.md from data/"
 run = "uv run awesome-hs2 generate"
+
+[tasks.site-pages]
+description = "Write the site's Markdown pages to build/docs"
+run = "uv run awesome-hs2 site"
+
+[tasks.pages-build]
+description = "Build the site into build/site"
+depends = ["site-pages"]
+run = "uv run zensical build --clean --strict"
+
+[tasks.serve-site]
+description = "Preview the site at http://localhost:8000"
+depends = ["site-pages"]
+run = "uv run zensical serve --open"

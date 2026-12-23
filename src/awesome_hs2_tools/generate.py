@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from awesome_hs2_tools.listing import build_listing
 from awesome_hs2_tools.project import Project
 
-_env = Environment(
+env = Environment(
     loader=FileSystemLoader(Path(__file__).resolve().parent / "templates"),
     line_statement_prefix="%",
     undefined=StrictUndefined,
@@ -19,8 +19,8 @@ _env = Environment(
 )
 
 
-def _format_markdown(content: str) -> str:
-    """Normalize spacing with the linter that also checks the committed README."""
+def format_markdown(content: str) -> str:
+    """Normalize spacing with the linter that also checks the README."""
     result = subprocess.run(
         ["rumdl", "fmt", "--stdin", "--silent", "--stdin-filename", "README.md"],
         input=content,
@@ -32,7 +32,7 @@ def _format_markdown(content: str) -> str:
 
 
 def render(sections: list[dict[str, Any]]) -> str:
-    return _format_markdown(_env.get_template("readme.md.j2").render(sections=sections))
+    return format_markdown(env.get_template("readme.md.j2").render(sections=sections))
 
 
 def render_project(project: Project) -> str:

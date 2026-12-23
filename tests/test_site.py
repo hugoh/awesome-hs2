@@ -1,0 +1,75 @@
+import tomllib
+
+import pytest
+import yaml
+from markdown import markdown
+
+from awesome_hs2_tools.cli import main
+from awesome_hs2_tools.listing import build_listing
+from awesome_hs2_tools.project import DEFAULT_ROOT
+from awesome_hs2_tools.site import render_pages
+
+HOSTILE = '<img src=x onerror="alert(1)"> [x](javascript:alert(1)) *b* `c`'
+
+
+def _pages(name="A", **overrides):
+    spoon = {
+        "name": name,
+        "path": "A.spoon2",
+        "author": "Jane",
+        "version": "1",
+        "description": "Does it",
+        "minimum_hs_version": None,
+        "problems": [],
+    } | overrides
+    repo = {"url": "https://github.com/x/all", "archived": False, "spoons": [spoon]}
+    listed = {"x/all": {name: {"category": "text"}}}
+    categories = [{"key": "text", "title": "Clipboard & Text"}]
+    return render_pages(build_listing({"x/all": repo}, listed, {}, categories))
+
+
+def test_writes_a_home_page_linking_to_each_category():
+    pages = _pages()
+    assert set(pages) == {"index.md", "text.md"}
+    assert "- [Clipboard & Text](text.md) (1)\n\n## Installing" in pages["index.md"]
+    assert "hs.spoons.use(" in pages["index.md"]
+
+
+def test_a_category_page_shows_everything_needed_to_install_a_spoon():
+    page = _pages(minimum_hs_version="1.0.0-beta.5")["text.md"]
+    assert page.startswith("# Clipboard & Text\n\n## A\n\nDoes it.\n")
+    assert '```js\nhs.spoons.use("A", { source: "x/all" })\n```\n' in page
+    assert "[x/all](https://github.com/x/all/tree/HEAD/A.spoon2)" in page
+    assert "by Jane" in page
+    assert "Hammerspoon 2 1.0.0-beta.5 or later" in page
+
+
+def test_leaves_out_unknown_details():
+    page = _pages(author="")["text.md"]
+    assert "by " not in page
+    assert "or later" not in page
+
+
+@pytest.mark.parametrize("field", ["author", "description", "name", "minimum_hs_version"])
+def test_manifest_text_cannot_inject_markup(field):
+    html = markdown(_pages(**{field: HOSTILE})["text.md"], extensions=["fenced_code"])
+    assert "<img" not in html
+    assert 'href="javascript' not in html
+    assert "<em>" not in html
+
+
+def test_command_replaces_previously_generated_pages(project):
+    stale = project / "build/docs/old.md"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("old")
+    assert main(["--root", str(project), "site"]) == 0
+    assert {p.name for p in stale.parent.iterdir()} == {"index.md", "text.md"}
+
+
+def test_navigation_matches_the_categories():
+    config = tomllib.loads((DEFAULT_ROOT / "zensical.toml").read_text())
+    categories = yaml.safe_load((DEFAULT_ROOT / "data/categories.yaml").read_text())
+    assert config["project"]["nav"] == [
+        {"Home": "index.md"},
+        *({c["title"]: f"{c['key']}.md"} for c in categories),
+    ]

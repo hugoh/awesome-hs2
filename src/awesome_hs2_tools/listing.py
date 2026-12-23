@@ -11,8 +11,10 @@ type Catalog = dict[str, dict[str, Any]]
 type Listed = dict[str, dict[str, dict[str, str]]]
 type Ignored = dict[str, str | dict[str, str]]
 
-# Underscores inside a word (hs_menu) are literal in GitHub's Markdown.
+# Not every Markdown engine honours a backslash before an angle bracket, so raw
+# HTML is neutralized with entities. Underscores inside a word are left alone.
 MARKDOWN_RE = re.compile(r"[\\`*\[\]<>]|(?<!\w)_|_(?!\w)")
+HTML_ENTITIES = {"<": "&lt;", ">": "&gt;"}
 
 
 class ListingError(ValueError):
@@ -54,8 +56,13 @@ def _slug(title: str) -> str:
     return re.sub(r"[^a-z0-9- ]", "", title.lower()).replace(" ", "-")
 
 
+def _escape(text: str) -> str:
+    """Manifests are third-party data: show their text literally."""
+    return MARKDOWN_RE.sub(lambda m: HTML_ENTITIES.get(m[0], f"\\{m[0]}"), text)
+
+
 def _as_sentence(text: str) -> str:
-    escaped = MARKDOWN_RE.sub(lambda m: f"\\{m[0]}", text)
+    escaped = _escape(text)
     sentence = escaped[:1].upper() + escaped[1:]
     return sentence if sentence.endswith((".", "!", "?")) else f"{sentence}."
 
@@ -64,13 +71,13 @@ def _entry(repo_name: str, repo: dict[str, Any], spoon: dict[str, Any], curated:
     path = spoon["path"]
     return {
         "name": spoon["name"],
-        "display_name": spoon["name"],
+        "display_name": _escape(spoon["name"]),
         "url": f"{repo['url']}/tree/HEAD/{quote(path)}" if path else repo["url"],
         "source": repo_name,
         "bundled": bool(path),
         "description": curated.get("description") or _as_sentence(spoon["description"]),
-        "author": spoon["author"],
-        "minimum_hs_version": spoon["minimum_hs_version"],
+        "author": _escape(spoon["author"]),
+        "minimum_hs_version": _escape(spoon["minimum_hs_version"] or ""),
         "category": curated["category"],
     }
 
@@ -92,11 +99,12 @@ def build_listing(
     uses = Counter(entry["name"].lower() for entry in entries)
     for entry in entries:
         if uses[entry["name"].lower()] > 1:
-            entry["display_name"] = f"{entry['source'].split('/')[0]}/{entry['name']}"
+            entry["display_name"] = f"{entry['source'].split('/')[0]}/{entry['display_name']}"
     entries.sort(key=lambda e: (e["name"].lower(), e["source"].lower()))
 
     sections = [
         {
+            "key": category["key"],
             "title": category["title"],
             "slug": _slug(category["title"]),
             "entries": [e for e in entries if e["category"] == category["key"]],

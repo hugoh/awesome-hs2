@@ -78,7 +78,10 @@ def test_disambiguates_spoons_sharing_a_name_with_their_owner():
         ("does it", "Does it."),
         ("Does it.", "Does it."),
         ("Really?", "Really?"),
-        ("See [me](http://evil) <b>*now*</b>", r"See \[me\](http://evil) \<b\>\*now\*\</b\>."),
+        (
+            "See [me](http://evil) <b>*now*</b>",
+            r"See \[me\](http://evil) &lt;b&gt;\*now\*&lt;/b&gt;.",
+        ),
         ("Uses hs_menu and _x_", r"Uses hs_menu and \_x\_."),
     ],
 )

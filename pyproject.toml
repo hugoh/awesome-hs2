@@ -39,6 +39,7 @@ dev = [
   "ruff>=0.15.20",
   "ty>=0.0.57",
   "types-pyyaml>=6.0.12",
+  "zensical>=0.1.7",
 ]
 
 [build-system]

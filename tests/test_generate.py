@@ -1,7 +1,3 @@
-import json
-
-import pytest
-
 from awesome_hs2_tools.cli import main
 from awesome_hs2_tools.generate import render
 
@@ -30,28 +26,6 @@ def test_renders_a_linked_table_of_contents_and_entries():
     assert "- [Clipboard & Text](#clipboard--text)\n" in readme
     assert "## Clipboard & Text\n\n- [A](https://github.com/x/A) - Does it.\n" in readme
     assert "- [B](https://github.com/x/B) - Does it. From `x/all`.\n" in readme
-
-
-@pytest.fixture
-def project(tmp_path):
-    data = tmp_path / "data"
-    data.mkdir()
-    spoon = {
-        "name": "A",
-        "path": "",
-        "author": "Jane",
-        "version": "1",
-        "description": "Does it",
-        "minimum_hs_version": None,
-        "problems": [],
-    }
-    repo = {"url": "https://github.com/x/a", "stars": 0, "pushed_at": "", "archived": False}
-    catalog = {"x/a": repo | {"spoons": [spoon, spoon | {"name": "New"}]}}
-    (data / "catalog.json").write_text(json.dumps(catalog))
-    (data / "categories.yaml").write_text("- key: text\n  title: Text\n")
-    (data / "spoons.yaml").write_text("x/a:\n  A: {category: text}\n")
-    (data / "ignored.yaml").write_text("")
-    return tmp_path
 
 
 def _run(project, command):

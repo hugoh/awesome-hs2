@@ -1,0 +1,14 @@
+# {{ section.title }}
+
+% for entry in section.entries
+## {{ entry.display_name }}
+
+{{ entry.description }}
+
+```js
+hs.spoons.use({{ entry.name | js_string }}, { source: {{ entry.source | js_string }} })
+```
+
+[{{ entry.source }}]({{ entry.url }}){{ " · by " ~ entry.author if entry.author }}{{ " · needs Hammerspoon 2 " ~ entry.minimum_hs_version ~ " or later" if entry.minimum_hs_version }}
+
+% endfor

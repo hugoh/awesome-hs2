@@ -1,6 +1,7 @@
+build/
+.cache/
 .rumdl_cache/
 .ryl_cache/
-node_modules/
 .venv/
 __pycache__/
 *.pyc

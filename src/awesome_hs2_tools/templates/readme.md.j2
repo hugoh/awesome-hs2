@@ -2,7 +2,7 @@
 
 > A curated list of Spoons for Hammerspoon 2, the macOS automation tool scripted in JavaScript.
 
-[Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2) is extended with Spoons: plugins that people publish in their own GitHub repositories. Spoons for the original, Lua-based Hammerspoon don't work with it.
+% include "intro.md.j2"
 
 ## Contents
 
@@ -13,15 +13,7 @@
 
 ## Installing a Spoon
 
-Every Spoon listed here installs from your Hammerspoon 2 config. Use the Spoon's name, and the repository it comes from as `source`:
-
-```js
-hs.spoons.use("WindowSteps", { source: "treyg/hs2-spoons" })
-```
-
-See the [Spoons guide](https://www.hammerspoon.org/2/main/js/spoons-guide.html) for hotkeys, settings and pinning a version.
-
-**Spoons run with all of Hammerspoon 2's permissions**, and being listed here is not a security review. Read the code before you install one.
+% include "installing.md.j2"
 
 % for section in sections
 ## {{ section.title }}

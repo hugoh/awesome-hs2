@@ -36,6 +36,9 @@ local slowChecks = (slowChecksCommon) {
   ["ty"] = (Builtins.ty) {
     check = "uv run ty check {{ files }}"
   }
+  ["site"] {
+    check = "mise run pages-build"
+  }
   ["pytest"] {
     check = "uv run pytest"
   }

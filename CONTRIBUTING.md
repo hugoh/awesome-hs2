@@ -28,6 +28,10 @@ To add one:
 
 4. Run `mise run generate`, then `hk check --all`.
 
+## Previewing the site
+
+`mise run serve-site` builds the site and opens it at <http://localhost:8000>. After editing `data/`, run `mise run site-pages` in another terminal and the page reloads.
+
 ## Maintaining the list
 
 - `mise run pending` prints Spoons that are neither listed nor ignored.

@@ -1,0 +1,19 @@
+# Awesome Hammerspoon 2
+
+% include "intro.md.j2"
+
+## Browse by category
+
+Pick a category, or search for a name, an app or an author.
+
+% for section in sections
+- [{{ section.title }}]({{ section.key }}.md) ({{ section.entries | length }})
+% endfor
+
+## Installing a Spoon
+
+% include "installing.md.j2"
+
+## Adding a Spoon
+
+See the [contribution guide](https://github.com/hugoh/awesome-hs2/blob/main/CONTRIBUTING.md).

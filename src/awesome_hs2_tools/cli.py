@@ -9,6 +9,7 @@ from awesome_hs2_tools.catalog import refresh
 from awesome_hs2_tools.generate import generate, is_current
 from awesome_hs2_tools.listing import ListingError, find_pending
 from awesome_hs2_tools.project import DEFAULT_ROOT, Project
+from awesome_hs2_tools.site import write_pages
 
 
 def _catalog(project: Project) -> int:
@@ -37,10 +38,16 @@ def _check(project: Project) -> int:
     return 1
 
 
+def _site(project: Project) -> int:
+    write_pages(project)
+    return 0
+
+
 COMMANDS = {
     "catalog": (_catalog, "Refresh data/catalog.json from GitHub"),
     "pending": (_pending, "Print spoons that are neither listed nor ignored"),
     "generate": (_generate, "Render README.md"),
+    "site": (_site, "Write the site's Markdown pages to build/docs"),
     "check": (_check, "Fail if README.md is out of date"),
 }
 
