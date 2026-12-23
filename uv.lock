@@ -29,7 +29,7 @@ wheels = [
 
 [[package]]
 name = "asyncgh"
-version = "2.1.0"
+version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "hishel", extra = ["httpx2"] },
@@ -37,9 +37,9 @@ dependencies = [
     { name = "pynacl" },
     { name = "stamina" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0a/a9/a2bc745194ed80fdfbe06cfa857e1fc00833ec3415ebb8ece7e98b88d5c3/asyncgh-2.1.0.tar.gz", hash = "sha256:4fd2bc03a916f20fec83b8505475c6551d02e3826f73835d843509ee0982ffe4", size = 20340, upload-time = "2026-12-22T00:35:36.109Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fc/b1/b5e519eb0253a6b983d7b8fa814556aee7c5a3251a952c8a6629cf2f7c37/asyncgh-2.2.0.tar.gz", hash = "sha256:f96c60c5706d4a47a371b56577f9a793680bf0a304d3c4decf247fb36a608600", size = 22352, upload-time = "2026-12-23T22:17:04.926Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7d/ec/8c851f1fc9684be6ead8020d4ac0603d20b432c31804f5af3497e679b0fc/asyncgh-2.1.0-py3-none-any.whl", hash = "sha256:04ecb61434a352ec4a9ec0e9697509ca30444310d724fec42e2eed230de342b4", size = 15130, upload-time = "2026-12-22T00:35:34.92Z" },
+    { url = "https://files.pythonhosted.org/packages/05/78/c78c4956bb1ab0452d8b1cfa2c3178fb67d2c323934c2d0b0c647ad9e4b1/asyncgh-2.2.0-py3-none-any.whl", hash = "sha256:07980fab529e92bf27d2532dbcba96ae7c554d9a08b2760d90bfad5f0cb90376", size = 16098, upload-time = "2026-12-23T22:17:03.558Z" },
 ]
 
 [[package]]
@@ -67,7 +67,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "asyncgh", specifier = ">=2.1.0" },
+    { name = "asyncgh", specifier = ">=2.2.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "rich", specifier = ">=13.9.4" },

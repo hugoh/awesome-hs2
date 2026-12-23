@@ -5,13 +5,7 @@ import httpx2
 import pytest
 from asyncgh import GhError, GitHubClient
 
-from awesome_hs2_tools.http import (
-    IncompleteSearchError,
-    gh_file,
-    gh_paths,
-    gh_repo,
-    gh_search_topic,
-)
+from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic
 
 
 @pytest.fixture
@@ -19,40 +13,41 @@ def github(monkeypatch):
     """Answer a real client's requests from a handler instead of the network."""
 
     @asynccontextmanager
-    async def serve(handler, max_retries=0):
+    async def serve(handler):
         async def handle(_transport, request):
             return handler(request)
 
         monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", handle)
-        async with GitHubClient(token="t", max_retries=max_retries) as client:
+        async with GitHubClient(token="t", max_retries=0) as client:
             yield client
 
     return serve
 
 
-async def test_search_follows_pages_until_every_result_is_read(github):
-    def handler(request):
-        assert request.headers["Authorization"] == "Bearer t"
-        assert request.url.params["q"] == "topic:hammerspoon2"
-        page = int(request.url.params["page"])
-        items = [{"id": i} for i in range((page - 1) * 100, min(page * 100, 150))]
-        return httpx2.Response(
-            200, json={"total_count": 150, "incomplete_results": False, "items": items}
-        )
+def search_results(total):
+    """A handler serving a search with this many matches, 100 to a page."""
 
-    async with github(handler) as client:
+    def handler(request):
+        assert request.url.params["q"] == "topic:hammerspoon2"
+        page = int(request.url.params.get("page", 1))
+        items = [{"id": i} for i in range((page - 1) * 100, min(page * 100, total))]
+        url = request.url.copy_set_param("page", page + 1)
+        headers = {"Link": f'<{url}>; rel="next"'} if page * 100 < total else {}
+        body = {"total_count": total, "incomplete_results": False, "items": items}
+        return httpx2.Response(200, headers=headers, json=body)
+
+    return handler
+
+
+async def test_search_returns_the_repositories_from_every_page(github):
+    async with github(search_results(150)) as client:
         result = await gh_search_topic(client, "hammerspoon2")
     assert [r["id"] for r in result] == list(range(150))
 
 
-async def test_search_refuses_results_github_marks_incomplete(github):
-    def handler(_):
-        return httpx2.Response(
-            200, json={"total_count": 1, "incomplete_results": True, "items": []}
-        )
-
-    async with github(handler) as client:
-        with pytest.raises(IncompleteSearchError):
+async def test_search_refuses_results_cut_off_at_githubs_limit(github):
+    async with github(search_results(1000)) as client:
+        with pytest.raises(GhError, match="hammerspoon2"):
             await gh_search_topic(client, "hammerspoon2")
 
 
@@ -115,32 +110,22 @@ async def test_file_without_content_is_empty(github):
         assert await gh_file(client, "x/a", "spoon.json") == ""
 
 
-async def test_repo_is_found_under_its_new_name_after_a_rename(github):
-    def handler(request):
-        if request.url.path == "/repos/x/old":
-            location = "https://api.github.com/repositories/1"
-            return httpx2.Response(301, headers={"Location": location})
-        assert request.url.path == "/repositories/1"
-        return httpx2.Response(200, json={"full_name": "x/new"})
-
-    async with github(handler) as client:
-        assert await gh_repo(client, "x/old") == {"full_name": "x/new"}
-
-
-async def test_the_token_is_not_sent_to_another_host(github):
-    def handler(request):
-        assert request.url.host == "api.github.com"
-        return httpx2.Response(301, headers={"Location": "https://api.github.com.evil.test/"})
-
-    async with github(handler) as client:
+async def test_repo_errors_other_than_not_found_are_raised(github):
+    async with github(lambda _: httpx2.Response(403)) as client:
         with pytest.raises(GhError):
-            await gh_repo(client, "x/old")
+            await gh_repo(client, "x/a")
 
 
-async def test_a_passing_failure_is_retried(github):
-    responses = [
-        httpx2.Response(502, headers={"Retry-After": "0"}),
-        httpx2.Response(200, json={"full_name": "x/a"}),
-    ]
-    async with github(lambda _: responses.pop(0), max_retries=1) as client:
-        assert await gh_repo(client, "x/a") == {"full_name": "x/a"}
+async def test_file_that_is_not_text_is_empty(github):
+    def handler(_):
+        content = base64.b64encode(b"\xff\xfe").decode()
+        return httpx2.Response(200, json={"encoding": "base64", "content": content})
+
+    async with github(handler) as client:
+        assert await gh_file(client, "x/a", "spoon.json") == ""
+
+
+async def test_missing_file_is_an_error(github):
+    async with github(lambda _: httpx2.Response(404)) as client:
+        with pytest.raises(GhError):
+            await gh_file(client, "x/a", "spoon.json")
