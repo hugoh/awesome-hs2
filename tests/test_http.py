@@ -8,6 +8,7 @@ from awesome_hs2_tools.http import (
     IncompleteSearchError,
     gh_file,
     gh_paths,
+    gh_repo,
     gh_search_topic,
     github_token,
 )
@@ -98,3 +99,13 @@ async def test_server_errors_are_raised():
     async with _client(lambda _: httpx2.Response(500)) as client:
         with pytest.raises(httpx2.HTTPStatusError):
             await gh_paths(client, "x/a")
+
+
+async def test_repo_is_none_once_deleted():
+    async with _client(lambda _: httpx2.Response(404)) as client:
+        assert await gh_repo(client, "x/gone") is None
+
+
+async def test_repo_returns_its_metadata():
+    async with _client(lambda _: httpx2.Response(200, json={"full_name": "x/a"})) as client:
+        assert await gh_repo(client, "x/a") == {"full_name": "x/a"}

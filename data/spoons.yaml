@@ -1,0 +1,203 @@
+# The spoons on the list: repository, then spoon name as in its spoon.json.
+# `category` is a key from categories.yaml. `description` is optional Markdown that
+# replaces the one from spoon.json. Run `mise run generate` after editing.
+asp55/MSTeams.spoon2:
+  MSTeams:
+    category: audio
+    description: "Interacts with Microsoft Teams through its local WebSocket API."
+asp55/WatchForMeeting.spoon2:
+  WatchForMeeting:
+    category: audio
+    description: "Reports whether you are in a Zoom or Microsoft Teams call, and whether you are muted, on camera or sharing your screen."
+blagerweij/Spoons2:
+  Calendar:
+    category: audio
+  Clipboard:
+    category: text
+    description: "Picks one of the last 10 copied texts or images and pastes it."
+  ModifiersBinding:
+    category: building-blocks
+  Mouse:
+    category: screen
+  Mute:
+    category: audio
+  Presentify:
+    category: screen
+  RecentIDEA:
+    category: launchers
+  Reminder:
+    category: apps
+  ScreenManagement:
+    category: windows
+  Slack:
+    category: apps
+  Spotify:
+    category: apps
+    description: "Hotkey to play or pause Spotify."
+  Stats:
+    category: system
+  TerminalSwitch:
+    category: launchers
+  TimeMachine:
+    category: system
+  WindowManagement:
+    category: windows
+cmsj/Spoons2:
+  AppHotkeys:
+    category: launchers
+  Caffeine:
+    category: system
+  ConfigReloader:
+    category: building-blocks
+  FocusBorder:
+    category: screen
+    description: "Draws a coloured border around the focused window."
+  MouseCircle:
+    category: screen
+  OTP:
+    category: text
+  RoundedCorners:
+    category: screen
+  ScreenSharing:
+    category: system
+  ScreenSharingWatcher:
+    category: system
+  Seal:
+    category: launchers
+  SpeakerUnbrick:
+    category: audio
+  Statuslets:
+    category: system
+  StreamDeckPlugin:
+    category: apps
+  TypeSafariURL:
+    category: text
+  URLDispatcher:
+    category: launchers
+dmgerman/hammer2spoons:
+  hs_appleMusic-gt:
+    category: apps
+    description: "Controls Apple Music playback, volume and track information, and plays albums from a curated list (experimental)."
+  hs_clipboard-gt:
+    category: text
+  hs_countdown-gt:
+    category: system
+    description: "Countdown timer shown as a progress bar along the bottom of every screen and in the menu bar."
+  hs_interactive-gt:
+    category: launchers
+    description: "Defines named commands and runs them from hotkeys or a chooser, like Emacs's `M-x`."
+  hs_menu-gt:
+    category: launchers
+    description: "On-screen menus of commands and submenus, each option selected by a letter."
+  hs_selectWindow-gt:
+    category: windows
+  hs_streamdeckMenus-gt:
+    category: launchers
+    description: "Shows `hs_menu-gt` menus on Elgato Stream Deck hardware."
+  hs_usbc-gt:
+    category: system
+    description: "Reports what each connected USB-C cable can do, and the power, data and video links in use."
+  hs_window-gt:
+    category: windows
+hirendra/hammerspoon2-config:
+  Coffee:
+    category: system
+  FadeLogo:
+    category: screen
+  GridCraft:
+    category: building-blocks
+  KSheet:
+    category: launchers
+    description: "Shows a sheet of the frontmost app's menu keyboard shortcuts with Alt+S."
+  MiroWindowsManager:
+    category: windows
+    description: "Snaps windows to halves, thirds and two-thirds with fixed Hyper+arrow hotkeys."
+  WiFiTransitions:
+    category: system
+    description: "Runs an action on every Wi-Fi network change, including disconnection."
+  WindowScreenLeftAndRight:
+    category: windows
+hugoh/AppBadgeWatcher.spoon2:
+  AppBadgeWatcher:
+    category: system
+hugoh/AppLauncher.spoon2:
+  AppLauncher:
+    category: launchers
+hugoh/AppSpecificHotkeys.spoon2:
+  AppSpecificHotkeys:
+    category: launchers
+hugoh/AudioPilot.spoon2:
+  AudioPilot:
+    category: audio
+hugoh/AutoCloseApps.spoon2:
+  AutoCloseApps:
+    category: system
+hugoh/Capture2Todoist.spoon2:
+  Capture2Todoist:
+    category: apps
+hugoh/MacWatcher.spoon2:
+  MacWatcher:
+    category: system
+hugoh/ProcessWatcher.spoon2:
+  ProcessWatcher:
+    category: system
+hugoh/RangeLock.spoon2:
+  RangeLock:
+    category: system
+hugoh/TeamsControl.spoon2:
+  TeamsControl:
+    category: audio
+IZakirzyanov/quake-apps:
+  QuakeApps:
+    category: launchers
+m-j-r/spoons2:
+  Notification:
+    category: system
+    description: "Reports notifications from other apps, and lets you filter and subscribe to them."
+nijaba/windOh:
+  windOh:
+    category: windows
+treyg/hs2-spoons:
+  ClipboardHistory:
+    category: text
+  ColorPicker:
+    category: screen
+  CopyPath:
+    category: text
+  FocusFlash:
+    category: screen
+  KeepAwake:
+    category: system
+  ReadAloud:
+    category: accessibility
+  Snippets:
+    category: text
+  WindowSteps:
+    category: windows
+trypsynth/App-Info:
+  AppInfo:
+    category: accessibility
+trypsynth/audioswitch:
+  Audioswitch:
+    category: audio
+trypsynth/Basespoon:
+  Basespoon:
+    category: text
+trypsynth/linguist:
+  Linguist:
+    category: accessibility
+trypsynth/menuext:
+  MenuExt:
+    category: accessibility
+trypsynth/Obj-Info:
+  ObjInfo:
+    category: accessibility
+trypsynth/Position-Info:
+  PositionInfo:
+    category: accessibility
+trypsynth/recmon:
+  recmon:
+    category: accessibility
+znull/ClipHistory.spoon2:
+  ClipHistory:
+    category: text

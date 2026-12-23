@@ -4,16 +4,15 @@ from __future__ import annotations
 
 import asyncio
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
 import httpx2
 
-from awesome_hs2_tools.http import gh_file, gh_paths, gh_search_topic, new_client
+from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic, new_client
 from awesome_hs2_tools.manifests import SpoonLocation, find_spoons, parse_manifest
 from awesome_hs2_tools.progress import parallel_map
-
-DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
 
 # Hammerspoon's docs recommend hammerspoon2-spoon, but some Spoon repositories
 # only carry the general topic.
@@ -35,9 +34,14 @@ async def _read_spoon(
     }
 
 
-async def build_catalog(client: httpx2.AsyncClient) -> Catalog:
+async def build_catalog(client: httpx2.AsyncClient, listed_repos: Iterable[str] = ()) -> Catalog:
+    """Read every repository under TOPICS, plus listed ones that dropped their topic."""
     results = await asyncio.gather(*(gh_search_topic(client, topic) for topic in TOPICS))
     repos = {repo["full_name"]: repo for found in results for repo in found}
+    untagged = [name for name in listed_repos if name not in repos]
+    for repo in await asyncio.gather(*(gh_repo(client, name) for name in untagged)):
+        if repo:
+            repos[repo["full_name"]] = repo
 
     async def read_repo(name: str) -> list[dict[str, Any]]:
         locations = find_spoons(await gh_paths(client, name))
@@ -59,8 +63,8 @@ async def build_catalog(client: httpx2.AsyncClient) -> Catalog:
     }
 
 
-async def refresh(path: Path = DEFAULT_CATALOG_PATH) -> Catalog:
+async def refresh(path: Path, listed_repos: Iterable[str]) -> Catalog:
     async with new_client() as client:
-        catalog = await build_catalog(client)
+        catalog = await build_catalog(client, listed_repos)
     path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return catalog

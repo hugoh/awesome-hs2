@@ -1,0 +1,10 @@
+# Spoons that will not be listed, and why: either a whole repository, or some of
+# its spoons by name. Spoons that can't be installed yet don't belong here: leave
+# them pending, so they get another look once fixed.
+Hammerspoon/Spoons2Template: Example spoons to copy, not to use.
+hirendra/hammerspoon2-config:
+  Clipboard: Needs a GridCraft object and grid configuration passed in by its own config.
+  GridTile: Fixed to F18, which its author's Karabiner setup sends for a double-tap of F3.
+  Layouts: Needs a GridCraft object and grid configuration passed in by its own config.
+  ModalMgr: Framework for its own config's Super key, with nothing to use on its own.
+  WinWin: Needs a GridCraft object and grid configuration passed in by its own config.

@@ -1,0 +1,19 @@
+# README sections, in order. `key` is what spoons.yaml's `category` refers to.
+- key: windows
+  title: Windows & Displays
+- key: launchers
+  title: Launchers & Hotkeys
+- key: text
+  title: Clipboard & Text
+- key: audio
+  title: Audio & Meetings
+- key: apps
+  title: App Integrations
+- key: screen
+  title: Screen & Pointer
+- key: system
+  title: System & Monitoring
+- key: accessibility
+  title: Accessibility
+- key: building-blocks
+  title: Building Blocks

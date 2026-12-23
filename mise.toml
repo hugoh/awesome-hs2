@@ -20,3 +20,11 @@ run = "uv run pytest"
 [tasks.catalog]
 description = "Sweep GitHub for spoons and refresh data/catalog.json"
 run = ["uv run awesome-hs2 catalog", "biome format --write data/"]
+
+[tasks.pending]
+description = "Print spoons that are neither listed nor ignored"
+run = "uv run awesome-hs2 pending"
+
+[tasks.generate]
+description = "Render README.md from data/"
+run = "uv run awesome-hs2 generate"

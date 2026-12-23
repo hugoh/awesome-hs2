@@ -1,0 +1,35 @@
+# Contributing
+
+`README.md` is generated, so don't edit it. The list lives in [`data/spoons.yaml`](data/spoons.yaml).
+
+## Getting a Spoon listed
+
+A Spoon qualifies if it:
+
+- is in a public GitHub repository that isn't archived;
+- installs with `hs.spoons.use("Name", { source: "owner/repo" })`, so it sits at the top of the repository, or in a `*.spoon2` directory at the top level or in `Spoons/`;
+- is useful outside its author's own configuration.
+
+To add one:
+
+1. Give the repository the [`hammerspoon2-spoon`](https://github.com/topics/hammerspoon2-spoon) topic, so it can be found.
+
+2. Run `mise run catalog` to refresh [`data/catalog.json`](data/catalog.json) from GitHub.
+
+3. Add the Spoon to `data/spoons.yaml`, with a category from [`data/categories.yaml`](data/categories.yaml):
+
+   ```yaml
+   owner/repo:
+     SpoonName:
+       category: windows
+   ```
+
+   The description comes from the Spoon's `spoon.json`. Add a `description` only to replace one that is unclear, long or not in English.
+
+4. Run `mise run generate`, then `hk check --all`.
+
+## Maintaining the list
+
+- `mise run pending` prints Spoons that are neither listed nor ignored.
+- [`data/ignored.yaml`](data/ignored.yaml) records Spoons that won't be listed, with the reason.
+- `mise run generate` refuses to run if a listed Spoon was removed, was archived or can no longer be installed.

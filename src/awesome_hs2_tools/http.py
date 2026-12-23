@@ -77,6 +77,14 @@ async def gh_search_topic(client: httpx2.AsyncClient, topic: str) -> list[dict[s
         page += 1
 
 
+async def gh_repo(client: httpx2.AsyncClient, repo: str) -> dict[str, Any] | None:
+    response = await _get(client, f"/repos/{repo}")
+    if response.status_code == httpx2.codes.NOT_FOUND:
+        return None
+    response.raise_for_status()
+    return response.json()
+
+
 async def gh_paths(client: httpx2.AsyncClient, repo: str) -> list[str]:
     """Every file on the repository's default branch."""
     response = await _get(client, f"/repos/{repo}/git/trees/HEAD", params={"recursive": 1})

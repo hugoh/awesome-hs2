@@ -8,7 +8,12 @@ local common = new Mapping<String, Step> {
   ...Base.base
 }
 
-local linters = common
+local linters = (common) {
+  ["readme_drift"] {
+    check = "uv run awesome-hs2 check"
+    fix = "uv run awesome-hs2 generate"
+  }
+}
 
 // Python tooling (src/awesome_hs2_tools + tests/) is slower than the base
 // markdown/link checks, so it's deliberately left out of pre-commit and only

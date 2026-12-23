@@ -1,0 +1,120 @@
+"""Join the curated lists (spoons.yaml, ignored.yaml) with the catalog they refer to."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+from typing import Any
+from urllib.parse import quote
+
+type Catalog = dict[str, dict[str, Any]]
+type Listed = dict[str, dict[str, dict[str, str]]]
+type Ignored = dict[str, str | dict[str, str]]
+
+# Underscores inside a word (hs_menu) are literal in GitHub's Markdown.
+MARKDOWN_RE = re.compile(r"[\\`*\[\]<>]|(?<!\w)_|_(?!\w)")
+
+
+class ListingError(ValueError):
+    """The curated lists contradict each other or the catalog; one problem per line."""
+
+
+def _find(catalog: Catalog, repo: str, name: str) -> dict[str, Any] | None:
+    spoons = catalog.get(repo, {}).get("spoons", [])
+    return next((s for s in spoons if s["name"] == name), None)
+
+
+def _is_ignored(ignored: Ignored, repo: str, name: str) -> bool:
+    entry = ignored.get(repo, {})
+    return isinstance(entry, str) or name in entry
+
+
+def _mistakes(
+    catalog: Catalog, listed: Listed, ignored: Ignored, category_keys: set[str]
+) -> list[str]:
+    mistakes = []
+    for repo, spoons in listed.items():
+        for name, curated in spoons.items():
+            if _is_ignored(ignored, repo, name):
+                mistakes.append(f"{repo}: {name} is both listed and ignored")
+            if curated["category"] not in category_keys:
+                mistakes.append(f"{repo}: {name} has unknown category {curated['category']!r}")
+            spoon = _find(catalog, repo, name)
+            if spoon is None:
+                mistakes.append(f"{repo}: {name} is no longer published")
+            elif catalog[repo]["archived"]:
+                mistakes.append(f"{repo}: {name} is archived")
+            elif spoon["problems"]:
+                reasons = "; ".join(spoon["problems"])
+                mistakes.append(f"{repo}: {name} cannot be installed: {reasons}")
+    return mistakes
+
+
+def _slug(title: str) -> str:
+    return re.sub(r"[^a-z0-9- ]", "", title.lower()).replace(" ", "-")
+
+
+def _as_sentence(text: str) -> str:
+    escaped = MARKDOWN_RE.sub(lambda m: f"\\{m[0]}", text)
+    sentence = escaped[:1].upper() + escaped[1:]
+    return sentence if sentence.endswith((".", "!", "?")) else f"{sentence}."
+
+
+def _entry(repo_name: str, repo: dict[str, Any], spoon: dict[str, Any], curated: dict[str, str]):
+    path = spoon["path"]
+    return {
+        "name": spoon["name"],
+        "display_name": spoon["name"],
+        "url": f"{repo['url']}/tree/HEAD/{quote(path)}" if path else repo["url"],
+        "source": repo_name,
+        "bundled": bool(path),
+        "description": curated.get("description") or _as_sentence(spoon["description"]),
+        "author": spoon["author"],
+        "minimum_hs_version": spoon["minimum_hs_version"],
+        "category": curated["category"],
+    }
+
+
+def build_listing(
+    catalog: Catalog, listed: Listed, ignored: Ignored, categories: list[dict[str, str]]
+) -> list[dict[str, Any]]:
+    """Return one section per non-empty category, ready to render."""
+    mistakes = _mistakes(catalog, listed, ignored, {c["key"] for c in categories})
+    if mistakes:
+        raise ListingError("\n".join(mistakes))
+
+    entries = [
+        _entry(repo, catalog[repo], spoon, curated)
+        for repo, spoons in listed.items()
+        for name, curated in spoons.items()
+        if (spoon := _find(catalog, repo, name))
+    ]
+    uses = Counter(entry["name"].lower() for entry in entries)
+    for entry in entries:
+        if uses[entry["name"].lower()] > 1:
+            entry["display_name"] = f"{entry['source'].split('/')[0]}/{entry['name']}"
+    entries.sort(key=lambda e: (e["name"].lower(), e["source"].lower()))
+
+    sections = [
+        {
+            "title": category["title"],
+            "slug": _slug(category["title"]),
+            "entries": [e for e in entries if e["category"] == category["key"]],
+        }
+        for category in categories
+    ]
+    return [section for section in sections if section["entries"]]
+
+
+def find_pending(
+    catalog: Catalog, listed: Listed, ignored: Ignored
+) -> list[tuple[str, dict[str, Any]]]:
+    """Spoons nobody has decided on yet, including ones that can't be installed for now."""
+    return [
+        (repo_name, spoon)
+        for repo_name, repo in catalog.items()
+        if not repo["archived"]
+        for spoon in repo["spoons"]
+        if spoon["name"] not in listed.get(repo_name, {})
+        and not _is_ignored(ignored, repo_name, spoon["name"])
+    ]

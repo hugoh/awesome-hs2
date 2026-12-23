@@ -94,12 +94,24 @@ async def test_a_failed_fetch_leaves_the_existing_catalog_untouched(github, monk
     path = tmp_path / "catalog.json"
     path.write_text("previous")
     with pytest.raises(httpx2.ConnectError):
-        await catalog.refresh(path)
+        await catalog.refresh(path, [])
     assert path.read_text() == "previous"
 
 
-def test_cli_writes_the_catalog(github, monkeypatch, tmp_path, capsys):
-    path = tmp_path / "catalog.json"
-    assert main(["catalog", str(path)]) == 0
-    assert list(json.loads(path.read_text())) == ["A/One.spoon2", "x/bundle"]
+async def test_includes_listed_repos_that_lost_their_topic(github, monkeypatch, client):
+    async def repo(_client, name):
+        return {"x/untagged": _repo("x/untagged")}.get(name)
+
+    monkeypatch.setattr(catalog, "gh_repo", repo)
+    github["x/untagged"] = {"spoon.json": _manifest("U"), "init.js": ""}
+    result = await catalog.build_catalog(client, ["x/untagged", "x/deleted", "x/bundle"])
+    assert list(result) == ["A/One.spoon2", "x/bundle", "x/untagged"]
+
+
+def test_cli_writes_the_catalog(github, tmp_path, capsys):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/spoons.yaml").write_text("x/bundle:\n  Zed: {category: text}\n")
+    assert main(["--root", str(tmp_path), "catalog"]) == 0
+    written = json.loads((tmp_path / "data/catalog.json").read_text())
+    assert list(written) == ["A/One.spoon2", "x/bundle"]
     assert "3 spoons in 2 repos" in capsys.readouterr().out

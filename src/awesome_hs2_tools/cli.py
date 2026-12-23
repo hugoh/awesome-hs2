@@ -2,19 +2,60 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import sys
 from pathlib import Path
 
-from awesome_hs2_tools.catalog import DEFAULT_CATALOG_PATH, refresh
+from awesome_hs2_tools.catalog import refresh
+from awesome_hs2_tools.generate import generate, is_current
+from awesome_hs2_tools.listing import ListingError, find_pending
+from awesome_hs2_tools.project import DEFAULT_ROOT, Project
+
+
+def _catalog(project: Project) -> int:
+    catalog = asyncio.run(refresh(project.catalog_path, project.listed()))
+    count = sum(len(repo["spoons"]) for repo in catalog.values())
+    print(f"{count} spoons in {len(catalog)} repos")
+    return 0
+
+
+def _pending(project: Project) -> int:
+    for repo, spoon in find_pending(project.catalog(), project.listed(), project.ignored()):
+        problems = f" [{'; '.join(spoon['problems'])}]" if spoon["problems"] else ""
+        print(f"{repo}: {spoon['name']} - {spoon['description']}{problems}")
+    return 0
+
+
+def _generate(project: Project) -> int:
+    generate(project)
+    return 0
+
+
+def _check(project: Project) -> int:
+    if is_current(project):
+        return 0
+    print("README.md is out of date: run `mise run generate`.", file=sys.stderr)
+    return 1
+
+
+COMMANDS = {
+    "catalog": (_catalog, "Refresh data/catalog.json from GitHub"),
+    "pending": (_pending, "Print spoons that are neither listed nor ignored"),
+    "generate": (_generate, "Render README.md"),
+    "check": (_check, "Fail if README.md is out of date"),
+}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="awesome-hs2")
+    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     subparsers = parser.add_subparsers(dest="command", required=True)
-    catalog_parser = subparsers.add_parser("catalog", help="Refresh the catalog from GitHub")
-    catalog_parser.add_argument("output", nargs="?", type=Path, default=DEFAULT_CATALOG_PATH)
+    for name, (_, description) in COMMANDS.items():
+        subparsers.add_parser(name, help=description)
     args = parser.parse_args(argv)
 
-    catalog = asyncio.run(refresh(args.output))
-    count = sum(len(repo["spoons"]) for repo in catalog.values())
-    print(f"{count} spoons in {len(catalog)} repos")
-    return 0
+    run, _ = COMMANDS[args.command]
+    try:
+        return run(Project(args.root))
+    except ListingError as error:
+        print(error, file=sys.stderr)
+        return 1
