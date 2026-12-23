@@ -31,9 +31,11 @@ def _is_ignored(ignored: Ignored, repo: str, name: str) -> bool:
     return isinstance(entry, str) or name in entry
 
 
-def _mistakes(
-    catalog: Catalog, listed: Listed, ignored: Ignored, category_keys: set[str]
+def find_mistakes(
+    catalog: Catalog, listed: Listed, ignored: Ignored, categories: list[dict[str, str]]
 ) -> list[str]:
+    """Contradictions between the curated lists, or with what is still published."""
+    category_keys = {category["key"] for category in categories}
     mistakes = []
     for repo, spoons in listed.items():
         for name, curated in spoons.items():
@@ -86,7 +88,7 @@ def build_listing(
     catalog: Catalog, listed: Listed, ignored: Ignored, categories: list[dict[str, str]]
 ) -> list[dict[str, Any]]:
     """Return one section per non-empty category, ready to render."""
-    mistakes = _mistakes(catalog, listed, ignored, {c["key"] for c in categories})
+    mistakes = find_mistakes(catalog, listed, ignored, categories)
     if mistakes:
         raise ListingError("\n".join(mistakes))
 

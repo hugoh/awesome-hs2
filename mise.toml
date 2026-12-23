@@ -21,6 +21,10 @@ run = "uv run pytest"
 description = "Sweep GitHub for spoons and refresh data/catalog.json"
 run = ["uv run awesome-hs2 catalog", "biome format --write data/"]
 
+[tasks.discover]
+description = "Refresh data/catalog.json and report what needs a decision, as CI does"
+run = ["uv run awesome-hs2 discover", "biome format --write data/"]
+
 [tasks.pending]
 description = "Print spoons that are neither listed nor ignored"
 run = "uv run awesome-hs2 pending"
@@ -42,3 +46,7 @@ run = "uv run zensical build --clean --strict"
 description = "Preview the site at http://localhost:8000"
 depends = ["site-pages"]
 run = "uv run zensical serve --open"
+
+[tasks.check-links]
+description = "Check links in the README and docs"
+run = "lychee README.md CONTRIBUTING.md AGENTS.md"

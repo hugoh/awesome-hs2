@@ -37,3 +37,10 @@ To add one:
 - `mise run pending` prints Spoons that are neither listed nor ignored.
 - [`data/ignored.yaml`](data/ignored.yaml) records Spoons that won't be listed, with the reason.
 - `mise run generate` refuses to run if a listed Spoon was removed, was archived or can no longer be installed.
+
+Twice a month, [`discovery.yml`](.github/workflows/discovery.yml) refreshes the catalog. It opens:
+
+- a pull request, if anything published has changed. Review the README changes before merging, since descriptions come from the Spoons' authors.
+- a `discovery-report` issue, if there are Spoons to triage or listed ones that broke. When a listed Spoon broke, the pull request's checks fail too.
+
+To triage, work on your own branch rather than the pull request's, which the next run overwrites: run `mise run discover`, edit `data/spoons.yaml` or `data/ignored.yaml`, then run `mise run generate`. The next run closes whatever that settled.

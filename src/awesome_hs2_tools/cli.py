@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from awesome_hs2_tools.catalog import refresh
+from awesome_hs2_tools.discover import render_report
 from awesome_hs2_tools.generate import generate, is_current
 from awesome_hs2_tools.listing import ListingError, find_pending
 from awesome_hs2_tools.project import DEFAULT_ROOT, Project
@@ -16,6 +17,15 @@ def _catalog(project: Project) -> int:
     catalog = asyncio.run(refresh(project.catalog_path, project.listed()))
     count = sum(len(repo["spoons"]) for repo in catalog.values())
     print(f"{count} spoons in {len(catalog)} repos")
+    return 0
+
+
+def _discover(project: Project) -> int:
+    previous, listed = project.catalog(), project.listed()
+    catalog = asyncio.run(refresh(project.catalog_path, listed))
+    report = render_report(previous, catalog, listed, project.ignored(), project.categories())
+    if report:
+        print(report)
     return 0
 
 
@@ -45,6 +55,7 @@ def _site(project: Project) -> int:
 
 COMMANDS = {
     "catalog": (_catalog, "Refresh data/catalog.json from GitHub"),
+    "discover": (_discover, "Refresh the catalog, and report what needs a decision"),
     "pending": (_pending, "Print spoons that are neither listed nor ignored"),
     "generate": (_generate, "Render README.md"),
     "site": (_site, "Write the site's Markdown pages to build/docs"),

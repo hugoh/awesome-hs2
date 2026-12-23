@@ -1,0 +1,105 @@
+name: discovery
+
+permissions: {}
+
+on: # yamllint disable-line rule:truthy
+  schedule:
+    - cron: "0 7 1,15 * *" # twice a month, 07:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: discovery/refresh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+
+      - name: Refresh the catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          uv run awesome-hs2 discover > "$RUNNER_TEMP/report.md"
+          biome format --write data/
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Regenerate the README
+        run: uv run awesome-hs2 generate || echo "::warning::README.md not regenerated, see the discovery report"
+
+      - name: Open, update or close the report issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          issue=$(gh issue list --label discovery-report --state open --json number --jq '.[0].number // empty')
+          if [ -s "$report" ]; then
+            gh label create discovery-report --color 0e8a16 --description "Spoons waiting for a decision" --force
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file "$report"
+            else
+              gh issue create --title "Discovery report" --label discovery-report --body-file "$report"
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Nothing left to triage."
+          fi
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet -- data/catalog.json README.md; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Close an outdated refresh pull request
+        if: steps.changes.outputs.found == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr close "$pr" --comment "The catalog on main is up to date."
+          fi
+
+      # GitHub doesn't run workflows for a pull request opened with the default
+      # GITHUB_TOKEN, so its required checks would never report.
+      - name: Mint GitHub App token
+        id: app-token
+        if: steps.changes.outputs.found == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DISCOVERY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DISCOVERY_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update the refresh pull request
+        if: steps.changes.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "chore: refresh the spoon catalog" -- data/catalog.json README.md
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$BRANCH"
+
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore: refresh the spoon catalog" \
+              --body "Published spoons changed. Review any new README text: it comes from the spoons' authors."
+          fi

@@ -53,8 +53,6 @@ async def build_catalog(client: httpx2.AsyncClient, listed_repos: Iterable[str] 
     return {
         name: {
             "url": repos[name]["html_url"],
-            "stars": repos[name]["stargazers_count"],
-            "pushed_at": repos[name]["pushed_at"],
             "archived": repos[name]["archived"],
             "spoons": spoons,
         }

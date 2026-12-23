@@ -24,7 +24,7 @@ def project(tmp_path):
         "minimum_hs_version": None,
         "problems": [],
     }
-    repo = {"url": "https://github.com/x/a", "stars": 0, "pushed_at": "", "archived": False}
+    repo = {"url": "https://github.com/x/a", "archived": False}
     catalog = {"x/a": repo | {"spoons": [spoon, spoon | {"name": "New"}]}}
     (data / "catalog.json").write_text(json.dumps(catalog))
     (data / "categories.yaml").write_text("- key: text\n  title: Text\n")

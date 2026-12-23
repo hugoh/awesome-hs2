@@ -11,8 +11,6 @@ def _repo(full_name, **overrides):
     return {
         "full_name": full_name,
         "html_url": f"https://github.com/{full_name}",
-        "stargazers_count": 1,
-        "pushed_at": "2026-12-01T00:00:00Z",
         "archived": False,
     } | overrides
 
@@ -59,8 +57,6 @@ async def test_builds_one_sorted_catalog_from_both_topics(github, client):
     assert list(result) == ["A/One.spoon2", "x/bundle"]
     assert result["A/One.spoon2"] == {
         "url": "https://github.com/A/One.spoon2",
-        "stars": 1,
-        "pushed_at": "2026-12-01T00:00:00Z",
         "archived": True,
         "spoons": [
             {

@@ -20,8 +20,6 @@ def _spoon(name, path="", **overrides):
 def _repo(name, *spoons, archived=False):
     return {
         "url": f"https://github.com/{name}",
-        "stars": 0,
-        "pushed_at": "2026-12-01T00:00:00Z",
         "archived": archived,
         "spoons": list(spoons),
     }

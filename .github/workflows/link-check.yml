@@ -1,0 +1,41 @@
+name: link-check
+
+permissions: {}
+
+# Spelled out rather than built from `github.workflow`: when ci.yml calls this
+# workflow that is the caller's name, and sharing ci.yml's group would cancel it.
+concurrency:
+  group: link-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on: # yamllint disable-line rule:truthy
+  workflow_call:
+  schedule:
+    - cron: "0 7 1 * *" # monthly, 1st at 07:00 UTC
+  workflow_dispatch:
+
+jobs:
+  lychee:
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Link check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          lychee -vv --format markdown README.md CONTRIBUTING.md AGENTS.md | tee "$RUNNER_TEMP/lychee-report.md" "$GITHUB_STEP_SUMMARY"
+      - name: Create issue for dead links
+        if: failure() && github.event_name == 'schedule'
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
+        with:
+          title: Monthly link check found dead links
+          content-filepath: ${{ runner.temp }}/lychee-report.md
+          labels: link-check
