@@ -6,7 +6,6 @@
       {
         "name": "MSTeams",
         "author": "Andrew Parnell",
-        "version": "0.2.0",
         "description": "Interact with Microsoft Teams via the local websocket API",
         "minimum_hs_version": null,
         "path": "",
@@ -21,7 +20,6 @@
       {
         "name": "WatchForMeeting",
         "author": "Andrew Parnell",
-        "version": "1.1.0",
         "description": "A Spoon to answer the question: Are you in a meeting? Watches for a supported app (Zoom, Microsoft Teams), whether you are on a call, and whether you are muted, on camera and/or screen sharing, then lets you share that information.",
         "minimum_hs_version": null,
         "path": "",
@@ -36,7 +34,6 @@
       {
         "name": "Calendar",
         "author": "Barry Lagerweij",
-        "version": "1.1.0",
         "description": "Join a Zoom/Teams meeting from the macOS Calendar.",
         "minimum_hs_version": null,
         "path": "Calendar.spoon2",
@@ -45,7 +42,6 @@
       {
         "name": "Clipboard",
         "author": "Barry Lagerweij",
-        "version": "1.2.0",
         "description": "Clipboard history: pick one of the last 10 copied texts or images and paste it.",
         "minimum_hs_version": null,
         "path": "Clipboard.spoon2",
@@ -54,7 +50,6 @@
       {
         "name": "ModifiersBinding",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Run a function when a modifier key (ctrl, alt, cmd, shift) is pressed 2x or 3x in a row.",
         "minimum_hs_version": null,
         "path": "ModifiersBinding.spoon2",
@@ -63,7 +58,6 @@
       {
         "name": "Mouse",
         "author": "Barry Lagerweij",
-        "version": "1.1.0",
         "description": "Find the mouse pointer: press ctrl-alt-cmd-M to draw ping rings around it.",
         "minimum_hs_version": null,
         "path": "Mouse.spoon2",
@@ -72,7 +66,6 @@
       {
         "name": "Mute",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Toggle microphone mute, also in Zoom and Teams.",
         "minimum_hs_version": null,
         "path": "Mute.spoon2",
@@ -81,7 +74,6 @@
       {
         "name": "Presentify",
         "author": "Barry Lagerweij",
-        "version": "1.1.0",
         "description": "Presentation tools: draw on screen, spotlight and highlight the mouse.",
         "minimum_hs_version": null,
         "path": "Presentify.spoon2",
@@ -90,7 +82,6 @@
       {
         "name": "RecentIDEA",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Launch applications and recent IntelliJ projects from a chooser.",
         "minimum_hs_version": null,
         "path": "RecentIDEA.spoon2",
@@ -99,7 +90,6 @@
       {
         "name": "Reminder",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Hotkey to create a new reminder in Reminders.",
         "minimum_hs_version": null,
         "path": "Reminder.spoon2",
@@ -108,7 +98,6 @@
       {
         "name": "ScreenManagement",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Move the focused window to the next or previous screen, also for fullscreen windows.",
         "minimum_hs_version": null,
         "path": "ScreenManagement.spoon2",
@@ -117,7 +106,6 @@
       {
         "name": "Slack",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Hotkey to jump to a Slack channel from any application.",
         "minimum_hs_version": null,
         "path": "Slack.spoon2",
@@ -126,7 +114,6 @@
       {
         "name": "Spotify",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Spotify play/pause hotkey.",
         "minimum_hs_version": null,
         "path": "Spotify.spoon2",
@@ -135,7 +122,6 @@
       {
         "name": "Stats",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Menu bar icon with a CPU load area graph and a memory capsule; click to open Activity Monitor.",
         "minimum_hs_version": null,
         "path": "Stats.spoon2",
@@ -144,7 +130,6 @@
       {
         "name": "TerminalSwitch",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Toggle between the terminal and the previously focused application.",
         "minimum_hs_version": null,
         "path": "TerminalSwitch.spoon2",
@@ -153,7 +138,6 @@
       {
         "name": "TimeMachine",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Exclude caches and build output folders from Time Machine backups.",
         "minimum_hs_version": null,
         "path": "TimeMachine.spoon2",
@@ -162,7 +146,6 @@
       {
         "name": "WindowManagement",
         "author": "Barry Lagerweij",
-        "version": "1.0.0",
         "description": "Resize the focused window: maximize, left half or right half of the screen.",
         "minimum_hs_version": null,
         "path": "WindowManagement.spoon2",
@@ -177,7 +160,6 @@
       {
         "name": "AppHotkeys",
         "author": "Chris Jones",
-        "version": "1.0.0",
         "description": "Hotkeys that launch, focus or hide your favourite apps.",
         "minimum_hs_version": null,
         "path": "AppHotkeys.spoon2",
@@ -186,7 +168,6 @@
       {
         "name": "Caffeine",
         "author": "Chris Jones",
-        "version": "1.2.0",
         "description": "A menubar toggle for preventing display sleep.",
         "minimum_hs_version": null,
         "path": "Caffeine.spoon2",
@@ -195,7 +176,6 @@
       {
         "name": "ConfigReloader",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Reloads your config when its files change.",
         "minimum_hs_version": null,
         "path": "ConfigReloader.spoon2",
@@ -204,7 +184,6 @@
       {
         "name": "FocusBorder",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Draws a coloured border around the currently focused window, using hs.windowfilter and hs.canvas.",
         "minimum_hs_version": null,
         "path": "FocusBorder.spoon2",
@@ -213,7 +192,6 @@
       {
         "name": "MouseCircle",
         "author": "Chris Jones",
-        "version": "2.1.0",
         "description": "Animated effect that shows where the mouse pointer is.",
         "minimum_hs_version": null,
         "path": "MouseCircle.spoon2",
@@ -222,7 +200,6 @@
       {
         "name": "OTP",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Copies TOTP/HOTP one-time codes to the pasteboard.",
         "minimum_hs_version": null,
         "path": "OTP.spoon2",
@@ -231,7 +208,6 @@
       {
         "name": "RoundedCorners",
         "author": "Chris Jones",
-        "version": "2.1.0",
         "description": "Rounds the corners of every screen.",
         "minimum_hs_version": null,
         "path": "RoundedCorners.spoon2",
@@ -240,7 +216,6 @@
       {
         "name": "ScreenSharing",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Starts and stops a Screen Sharing session to another Mac.",
         "minimum_hs_version": null,
         "path": "ScreenSharing.spoon2",
@@ -249,7 +224,6 @@
       {
         "name": "ScreenSharingWatcher",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Calls your listeners when someone starts or stops sharing this Mac's screen.",
         "minimum_hs_version": null,
         "path": "ScreenSharingWatcher.spoon2",
@@ -258,7 +232,6 @@
       {
         "name": "Seal",
         "author": "Chris Jones",
-        "version": "1.3.0",
         "description": "Alfred-like keyword launcher.",
         "minimum_hs_version": null,
         "path": "Seal.spoon2",
@@ -267,7 +240,6 @@
       {
         "name": "SpeakerUnbrick",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Wakes up audio devices that go silent after sleep.",
         "minimum_hs_version": null,
         "path": "SpeakerUnbrick.spoon2",
@@ -276,7 +248,6 @@
       {
         "name": "Statuslets",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Small coloured status dots beside the Dock, each coloured by a command or function you supply.",
         "minimum_hs_version": null,
         "path": "Statuslets.spoon2",
@@ -285,7 +256,6 @@
       {
         "name": "StreamDeckPlugin",
         "author": "Chris Jones",
-        "version": "1.2.0",
         "description": "Drives keys and dials in the Elgato Stream Deck app.",
         "minimum_hs_version": null,
         "path": "StreamDeckPlugin.spoon2",
@@ -294,7 +264,6 @@
       {
         "name": "TypeSafariURL",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Types the URL of Safari's frontmost document as keystrokes.",
         "minimum_hs_version": null,
         "path": "TypeSafariURL.spoon2",
@@ -303,7 +272,6 @@
       {
         "name": "URLDispatcher",
         "author": "Chris Jones",
-        "version": "1.1.0",
         "description": "Sends web links to different browsers by URL or app.",
         "minimum_hs_version": null,
         "path": "URLDispatcher.spoon2",
@@ -318,7 +286,6 @@
       {
         "name": "hs_appleMusic-gt",
         "author": "Daniel German",
-        "version": "3.3.0",
         "description": "Experimental. Controls Apple Music: playback, volume, track information, and playing albums from a curated list, including albums held only in the Apple Music catalogue.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_appleMusic-gt.spoon2",
@@ -327,7 +294,6 @@
       {
         "name": "hs_clipboard-gt",
         "author": "Daniel German",
-        "version": "2.0.10",
         "description": "Keeps a history of the text and images copied to the clipboard, and copies an entry selected in a chooser back to the clipboard.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_clipboard-gt.spoon2",
@@ -336,7 +302,6 @@
       {
         "name": "hs_countdown-gt",
         "author": "ashfinal, Daniel Marques, Omar El-Domeiri, Daniel German",
-        "version": "4.0.8",
         "description": "Runs a countdown timer, shown as a progress bar along the bottom edge of every screen and as the time left in the menu bar, with warnings as the end approaches and an alert when the time is up.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_countdown-gt.spoon2",
@@ -345,7 +310,6 @@
       {
         "name": "hs_interactive-gt",
         "author": "Daniel German",
-        "version": "0.6.0",
         "description": "Defines named commands, binds keys to them by name, and runs any of them from a chooser, as Emacs's M-x does, asking for any argument a command needs.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_interactive-gt.spoon2",
@@ -354,7 +318,6 @@
       {
         "name": "hs_menu-gt",
         "author": "Daniel German",
-        "version": "0.3.16",
         "description": "Shows menus of commands on screen, where a letter beneath each option selects it, with submenus, and on an Elgato Stream Deck with hs_streamdeckMenus-gt.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_menu-gt.spoon2",
@@ -363,7 +326,6 @@
       {
         "name": "hs_selectWindow-gt",
         "author": "Daniel German",
-        "version": "0.6.1",
         "description": "Switches to any window by typing part of its title or application, most recently used first, with a preview of the window.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_selectWindow-gt.spoon2",
@@ -372,7 +334,6 @@
       {
         "name": "hs_streamdeckMenus-gt",
         "author": "Daniel German",
-        "version": "0.2.0",
         "description": "Displays hs_menu-gt menus on Elgato Stream Deck hardware.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_streamdeckMenus-gt.spoon2",
@@ -381,7 +342,6 @@
       {
         "name": "hs_usbc-gt",
         "author": "Daniel German",
-        "version": "0.1.4",
         "description": "Reports what each connected USB-C cable can do, as its e-marker describes it, with the power the charger offers and the data and video links using the port, chosen from a list of the connected ports.",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "Spoons/hs_usbc-gt.spoon2",
@@ -390,7 +350,6 @@
       {
         "name": "hs_window-gt",
         "author": "Daniel German",
-        "version": "2.6.0",
         "description": "Places, moves and resizes windows with keys, across screens, undoes each change, and attaches windows to number keys that switch to them.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "Spoons/hs_window-gt.spoon2",
@@ -405,7 +364,6 @@
       {
         "name": "InputSourceSwitcher",
         "author": "djx",
-        "version": "2.1.0",
         "description": "按当前活跃应用的 Bundle ID 自动切换中英文输入源",
         "minimum_hs_version": null,
         "path": "Spoons/InputSourceSwitcher",
@@ -414,7 +372,6 @@
       {
         "name": "Notice",
         "author": "djx",
-        "version": "2.1.0",
         "description": "轻量级深色短提示：原生 SwiftUI 浮层，不抢焦点，支持窗口/鼠标/屏幕三种锚点",
         "minimum_hs_version": null,
         "path": "Spoons/Notice",
@@ -423,7 +380,6 @@
       {
         "name": "PaperWM",
         "author": "djx",
-        "version": "2.0.0",
         "description": "平铺窗口管理：自动排布、焦点导航、跨 Space 切换与移动",
         "minimum_hs_version": null,
         "path": "Spoons/PaperWM",
@@ -432,7 +388,6 @@
       {
         "name": "ResizeMouse",
         "author": "djx",
-        "version": "2.0.0",
         "description": "用鼠标修饰键直接操作窗口：⌃⇧ 调整大小 · ⌃⌥ 移动窗口",
         "minimum_hs_version": null,
         "path": "Spoons/ResizeMouse",
@@ -441,7 +396,6 @@
       {
         "name": "TextActions",
         "author": "djx",
-        "version": "2.1.0",
         "description": "对当前选中文字执行常用清理、重排和中文符号包裹操作",
         "minimum_hs_version": null,
         "path": "Spoons/TextActions",
@@ -450,7 +404,6 @@
       {
         "name": "TogglePanel",
         "author": "djx",
-        "version": "2.1.0",
         "description": "插件开关面板：实时启停各个 Spoon，无需重载配置",
         "minimum_hs_version": null,
         "path": "Spoons/TogglePanel",
@@ -459,7 +412,6 @@
       {
         "name": "WindowInspector",
         "author": "djx",
-        "version": "2.1.0",
         "description": "检查当前聚焦窗口，并生成窗口排除规则",
         "minimum_hs_version": null,
         "path": "Spoons/WindowInspector",
@@ -474,7 +426,6 @@
       {
         "name": "Example",
         "author": "The Hammerspoon Team",
-        "version": "1.0.0",
         "description": "Reminds you to take a break every so often.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "Example.spoon2",
@@ -483,7 +434,6 @@
       {
         "name": "TypeScriptExample",
         "author": "The Hammerspoon Team",
-        "version": "1.0.0",
         "description": "Moves the focused window to half of its screen. Written in TypeScript.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "TypeScriptExample.spoon2",
@@ -498,7 +448,6 @@
       {
         "name": "Clipboard",
         "author": "Hiren",
-        "version": "1.0.0",
         "description": "Clipboard history as a GridCraft grid: one key per entry copies it again; the last row clears the history.",
         "minimum_hs_version": null,
         "path": "Spoons/Clipboard.spoon2",
@@ -507,7 +456,6 @@
       {
         "name": "Coffee",
         "author": "necrom4; Hammerspoon 2 port by Hiren",
-        "version": "2.0.1",
         "description": "Keep the Mac awake from the menubar, indefinitely or for a set duration.",
         "minimum_hs_version": null,
         "path": "Spoons/Coffee.spoon2",
@@ -516,7 +464,6 @@
       {
         "name": "FadeLogo",
         "author": "Hammerspoon 2 config",
-        "version": "1.0.0",
         "description": "Fades and zooms the Hammerspoon 2 app icon at config startup.",
         "minimum_hs_version": null,
         "path": "Spoons/FadeLogo.spoon2",
@@ -525,7 +472,6 @@
       {
         "name": "GridCraft",
         "author": "Micah R Ledbetter; Hammerspoon 2 port",
-        "version": "2.1.0",
         "description": "Canvas-based action grids inspired by StarCraft II Grid Hotkeys.",
         "minimum_hs_version": null,
         "path": "Spoons/GridCraft.spoon2",
@@ -534,7 +480,6 @@
       {
         "name": "GridTile",
         "author": "Hiren Hindocha; Hammerspoon 2 port",
-        "version": "2.0.1",
         "description": "F18 window-tiling overlay with v1 8x5 cell labels (double-tap F3).",
         "minimum_hs_version": null,
         "path": "Spoons/GridTile.spoon2",
@@ -543,7 +488,6 @@
       {
         "name": "KSheet",
         "author": "ashfinal; Hammerspoon 2 port",
-        "version": "2.1.0",
         "description": "Alt+S shows the frontmost application's menu-bar keyboard shortcuts in a sheet.",
         "minimum_hs_version": null,
         "path": "Spoons/KSheet.spoon2",
@@ -552,7 +496,6 @@
       {
         "name": "Layouts",
         "author": "Hiren Hindocha; Hammerspoon 2 port",
-        "version": "2.1.0",
         "description": "Save, restore and delete named window layouts from a Hyper+8 grid.",
         "minimum_hs_version": null,
         "path": "Spoons/Layouts.spoon2",
@@ -561,7 +504,6 @@
       {
         "name": "MiroWindowsManager",
         "author": "Miro Mannino; Hammerspoon 2 port",
-        "version": "2.0.1",
         "description": "Snap windows to halves, thirds and two-thirds on Hyper+arrows, with a centred-square cycle on Hyper+F.",
         "minimum_hs_version": null,
         "path": "Spoons/MiroWindowsManager.spoon2",
@@ -570,7 +512,6 @@
       {
         "name": "ModalMgr",
         "author": "ashfinal; Hammerspoon 2 port",
-        "version": "2.1.1",
         "description": "Guarded Super-key supervisor plus native modal hotkey groups. Not a Lua API compatibility shim.",
         "minimum_hs_version": null,
         "path": "Spoons/ModalMgr.spoon2",
@@ -579,7 +520,6 @@
       {
         "name": "WiFiTransitions",
         "author": "Diego Zamboni; Hammerspoon 2 port",
-        "version": "2.0.1",
         "description": "Run an action on every Wi-Fi SSID change, including disconnection. The caller decides what a transition does.",
         "minimum_hs_version": null,
         "path": "Spoons/WiFiTransitions.spoon2",
@@ -588,7 +528,6 @@
       {
         "name": "WindowScreenLeftAndRight",
         "author": "Diego Zamboni; Hammerspoon 2 port",
-        "version": "2.0.1",
         "description": "Move the focused window to the display west or east on Cmd+Ctrl+Left/Right.",
         "minimum_hs_version": null,
         "path": "Spoons/WindowScreenLeftAndRight.spoon2",
@@ -597,7 +536,6 @@
       {
         "name": "WinWin",
         "author": "ashfinal; Hammerspoon 2 port",
-        "version": "2.1.0",
         "description": "Incremental window move/resize with undo history, cursor centering, and the Hyper+R action grid.",
         "minimum_hs_version": null,
         "path": "Spoons/WinWin.spoon2",
@@ -612,7 +550,6 @@
       {
         "name": "AppBadgeWatcher",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Dock badge counts of chosen apps in the menu bar",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "",
@@ -627,7 +564,6 @@
       {
         "name": "AppLauncher",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Hotkeys that launch or focus apps, open files or URLs, or run functions",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "",
@@ -642,7 +578,6 @@
       {
         "name": "AppSpecificHotkeys",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Hotkeys that work only while a given app is in front",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "",
@@ -657,7 +592,6 @@
       {
         "name": "AudioPilot",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Switches audio devices according to a priority list",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "",
@@ -672,7 +606,6 @@
       {
         "name": "AutoCloseApps",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Quits applications that have been idle with no open windows",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "",
@@ -687,7 +620,6 @@
       {
         "name": "Capture2Todoist",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Turns the Fastmail message or web page you have open into a Todoist task",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "",
@@ -702,7 +634,6 @@
       {
         "name": "ClaudeWatcher",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Claude Code sessions in the menu bar: waiting, busy or idle",
         "minimum_hs_version": "2.0.0-rc.2",
         "path": "",
@@ -717,7 +648,6 @@
       {
         "name": "Fastmail2Todoist",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Turns the message open in Fastmail into a Todoist task",
         "minimum_hs_version": "1.0.0-beta.4",
         "path": "",
@@ -732,7 +662,6 @@
       {
         "name": "MacWatcher",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Runs commands on sleep, wake, Wi-Fi and appearance changes",
         "minimum_hs_version": "1.0.0-beta.8",
         "path": "",
@@ -747,7 +676,6 @@
       {
         "name": "ProcessWatcher",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Alerts on processes that hog CPU or memory",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "",
@@ -762,7 +690,6 @@
       {
         "name": "RangeLock",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Lock the Mac when your Bluetooth devices go out of range",
         "minimum_hs_version": "1.0.0-beta.8",
         "path": "",
@@ -777,7 +704,6 @@
       {
         "name": "TeamsControl",
         "author": "Hugo Haas",
-        "version": "0.0.0",
         "description": "Toggle the Microsoft Teams microphone from any app, and see whether it worked",
         "minimum_hs_version": "1.0.0-beta.6",
         "path": "",
@@ -792,7 +718,6 @@
       {
         "name": "QuakeApps",
         "author": "Ilya Zakirzyanov",
-        "version": "0.2.0",
         "description": "Summon, position, and hide apps with Quake-style hotkeys.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "QuakeApps.spoon2",
@@ -807,7 +732,6 @@
       {
         "name": "Notification",
         "author": "Matthew Richmond",
-        "version": "0.2.0",
         "description": "Reports notifications from other apps, and lets you filter and subscribe to them like hs.windowfilter does for windows.",
         "minimum_hs_version": null,
         "path": "Notification.spoon2",
@@ -822,7 +746,6 @@
       {
         "name": "windOh",
         "author": "nijaba",
-        "version": "0.12.0",
         "description": "Window layouts that follow your displays, grid actions, keyboard mode, hover move/resize and a settings window.",
         "minimum_hs_version": "2.0.0-rc.1",
         "path": "windOh.spoon2",
@@ -837,7 +760,6 @@
       {
         "name": "ClipboardHistory",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Searchable clipboard history in the style of Raycast's, for text, links, images and files.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "ClipboardHistory.spoon2",
@@ -846,7 +768,6 @@
       {
         "name": "ColorPicker",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Picks a color anywhere on screen with the macOS color picker magnifier, and copies it as #RRGGBB.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "ColorPicker.spoon2",
@@ -855,7 +776,6 @@
       {
         "name": "CopyPath",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Copies the path of the files selected in Finder, or of the document in the front window.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "CopyPath.spoon2",
@@ -864,7 +784,6 @@
       {
         "name": "FocusFlash",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Flashes a brief glass edge around a window, to show where focus landed.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "FocusFlash.spoon2",
@@ -873,7 +792,6 @@
       {
         "name": "KeepAwake",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Keeps the Mac and its display awake, for a while or until you turn it off.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "KeepAwake.spoon2",
@@ -882,7 +800,6 @@
       {
         "name": "ReadAloud",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Reads the selected text aloud, through an OpenAI-style speech server or the system voice.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "ReadAloud.spoon2",
@@ -891,7 +808,6 @@
       {
         "name": "Snippets",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Text expansion that types real keystrokes, so it works in terminals too.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "Snippets.spoon2",
@@ -900,7 +816,6 @@
       {
         "name": "WindowSteps",
         "author": "treyg",
-        "version": "1.0.0",
         "description": "Steps the focused window across the screen a quarter at a time.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "WindowSteps.spoon2",
@@ -915,7 +830,6 @@
       {
         "name": "AppInfo",
         "author": "Quin Gillespie",
-        "version": "2.1.0",
         "description": "Speaks the frontmost app's bundle ID, name, version, and path.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "AppInfo.spoon2",
@@ -930,7 +844,6 @@
       {
         "name": "Audioswitch",
         "author": "Quin Gillespie",
-        "version": "2.1.0",
         "description": "Changes input and output audio devices on the fly with global hotkeys.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "Audioswitch.spoon2",
@@ -945,7 +858,6 @@
       {
         "name": "Basespoon",
         "author": "Quin Gillespie",
-        "version": "2.0.0",
         "description": "Encodes and decodes Base64 strings with global hotkeys.",
         "minimum_hs_version": null,
         "path": "Basespoon.spoon2",
@@ -960,7 +872,6 @@
       {
         "name": "Linguist",
         "author": "Quin Gillespie",
-        "version": "1.1.0",
         "description": "Translates VoiceOver's last phrase, the clipboard, or the selected text, fully offline.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "Linguist.spoon2",
@@ -975,7 +886,6 @@
       {
         "name": "MenuExt",
         "author": "Quin Gillespie",
-        "version": "2.1.0",
         "description": "Speaks information about your menu extras with global hotkeys.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "MenuExt.spoon2",
@@ -990,7 +900,6 @@
       {
         "name": "ObjInfo",
         "author": "Quin Gillespie",
-        "version": "2.0.0",
         "description": "Shows all accessibility information about the focused UI element.",
         "minimum_hs_version": null,
         "path": "ObjInfo.spoon2",
@@ -1005,7 +914,6 @@
       {
         "name": "PositionInfo",
         "author": "Quin Gillespie",
-        "version": "2.1.0",
         "description": "Speaks your position in text fields and tables or lists.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "PositionInfo.spoon2",
@@ -1020,7 +928,6 @@
       {
         "name": "recmon",
         "author": "Quin Gillespie",
-        "version": "2.1.0",
         "description": "Speaks CPU, RAM, disk, OS, uptime, battery, audio, and clipboard information with global hotkeys.",
         "minimum_hs_version": "1.0.0-beta.5",
         "path": "recmon.spoon2",
@@ -1035,7 +942,6 @@
       {
         "name": "ClipHistory",
         "author": "Jason Lunz",
-        "version": "1.0.1",
         "description": "Maccy-inspired clipboard history manager with SQLite storage, Light/Dark preview pane, and Vision OCR.",
         "minimum_hs_version": "1.0.0-beta.3",
         "path": "",

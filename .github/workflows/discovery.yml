@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 15
     env:
       BRANCH: discovery/refresh
+      # Not `gh pr list --head`, which also matches a fork's branch of that name.
+      REFRESH_PRS: repos/${{ github.repository }}/pulls?state=open&head=${{ github.repository_owner }}:discovery/refresh
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,7 +72,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          pr=$(gh api "$REFRESH_PRS" --jq '.[0].number // empty')
           if [ -n "$pr" ]; then
             gh pr close "$pr" --comment "The catalog on main is up to date."
           fi
@@ -98,7 +100,7 @@ jobs:
           git commit -m "chore: refresh the spoon catalog" -- data/catalog.json README.md
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$BRANCH"
 
-          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+          if [ -z "$(gh api "$REFRESH_PRS" --jq '.[].number')" ]; then
             gh pr create --base main --head "$BRANCH" \
               --title "chore: refresh the spoon catalog" \
               --body "Published spoons changed. Review any new README text: it comes from the spoons' authors."

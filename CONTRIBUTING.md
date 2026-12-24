@@ -15,7 +15,7 @@ To add one:
 
 1. Give the repository the [`hammerspoon2-spoon`](https://github.com/topics/hammerspoon2-spoon) topic, so it can be found.
 
-2. Run `mise run catalog` to refresh [`data/catalog.json`](data/catalog.json) from GitHub.
+2. Run `mise run discover` to refresh [`data/catalog.json`](data/catalog.json) from GitHub.
 
 3. Add the Spoon to `data/spoons.yaml`, with a category from [`data/categories.yaml`](data/categories.yaml):
 

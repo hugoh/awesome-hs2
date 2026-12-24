@@ -4,7 +4,7 @@ import pytest
 
 from awesome_hs2_tools import cli
 from awesome_hs2_tools.cli import main
-from awesome_hs2_tools.discover import render_report
+from awesome_hs2_tools.discover import MAX_REPORT, render_report
 
 CATEGORIES = [{"key": "text", "title": "Text"}]
 LISTED = {"x/a": {"Listed": {"category": "text"}}}
@@ -78,3 +78,15 @@ def test_command_prints_nothing_when_there_is_nothing_to_do(project, monkeypatch
     monkeypatch.setattr(cli, "refresh", refresh)
     assert main(["--root", str(project), "discover"]) == 0
     assert capsys.readouterr().out == ""
+
+
+def test_a_long_report_is_cut_between_lines_to_fit_in_an_issue():
+    report = _report({}, _catalog(*(f"Spoon{i}" for i in range(5_000)), repo="x/b"))
+    assert len(report) <= MAX_REPORT
+    assert report.startswith("## Fix the list")
+    *lines, blank, note = report.splitlines()
+    assert lines[-1].endswith("`")
+    assert (blank, note) == (
+        "",
+        "The rest was left out: run `mise run discover`, then `mise run pending`.",
+    )

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import sys
+from collections.abc import Awaitable, Callable, Iterable
 from http import HTTPStatus
 from typing import Any
 
@@ -13,6 +15,17 @@ SEARCH_RESULT_LIMIT = 1000
 # Keep well under GitHub's secondary (abuse-detection) rate limit, which
 # throttles bursts of concurrent requests independently of the 5000/hr quota.
 MAX_CONCURRENCY = 8
+
+
+async def parallel_map[T, R](fn: Callable[[T], Awaitable[R]], items: Iterable[T]) -> list[R]:
+    """Await fn(item) for every item concurrently, preserving input order in the result."""
+    semaphore = asyncio.Semaphore(MAX_CONCURRENCY)
+
+    async def run_one(item: T) -> R:
+        async with semaphore:
+            return await fn(item)
+
+    return await asyncio.gather(*(run_one(item) for item in items))
 
 
 async def gh_search_topic(client: GitHubClient, topic: str) -> list[dict[str, Any]]:

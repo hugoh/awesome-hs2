@@ -6,6 +6,10 @@ from typing import Any
 
 from awesome_hs2_tools.listing import Catalog, Ignored, Listed, find_mistakes, find_pending
 
+# GitHub refuses an issue body over 65,536 characters.
+MAX_REPORT = 60_000
+CUT_NOTE = "\n\nThe rest was left out: run `mise run discover`, then `mise run pending`."
+
 
 def _code(text: str) -> str:
     """Show third-party text literally: no links, and no notifying whoever it @mentions."""
@@ -50,6 +54,10 @@ def render_report(
         "Still pending": lines([item for item in installable if not is_new(item)]),
         "Can't be installed yet": lines(broken),
     }
-    return "\n\n".join(
+    report = "\n\n".join(
         f"## {title}\n\n" + "\n".join(body) for title, body in sections.items() if body
     )
+    if len(report) <= MAX_REPORT:
+        return report
+    cut = report.rfind("\n", 0, MAX_REPORT - len(CUT_NOTE))
+    return report[:cut].rstrip() + CUT_NOTE

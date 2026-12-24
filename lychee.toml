@@ -1,6 +1,6 @@
 # Shared lychee settings, loaded automatically from the repo root by both
-# CI (.github/workflows/link-check.yml) and hk (hk.pkl). CI-only flags (cache,
-# markdown output) stay on the workflow's command line.
+# CI (.github/workflows/link-check.yml) and hk (hk.pkl). The CI-only
+# markdown output flag stays on the workflow's command line.
 
 no_progress = true
 max_retries = 3
@@ -8,3 +8,5 @@ retry_wait_time = 5
 # 403/429/503: sites that block or throttle bots, or are briefly down, say
 # nothing about whether the link itself is dead.
 accept = ["100..=103", "200..=299", "403", "429", "503"]
+# CONTRIBUTING.md links to the local site preview, which only runs on demand.
+exclude_loopback = true

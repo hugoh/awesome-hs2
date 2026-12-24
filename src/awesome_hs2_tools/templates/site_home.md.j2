@@ -6,7 +6,7 @@
 
 Pick a category, or search for a name, an app or an author.
 
-% for section in sections
+% for section in sections if section.entries
 - [{{ section.title }}]({{ section.key }}.md) ({{ section.entries | length }})
 % endfor
 
