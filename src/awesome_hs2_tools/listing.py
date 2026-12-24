@@ -11,10 +11,13 @@ type Catalog = dict[str, dict[str, Any]]
 type Listed = dict[str, dict[str, dict[str, str]]]
 type Ignored = dict[str, str | dict[str, str]]
 
-# Not every Markdown engine honours a backslash before an angle bracket, so raw
-# HTML is neutralized with entities. Underscores inside a word are left alone.
-MARKDOWN_RE = re.compile(r"[\\`*\[\]<>]|(?<!\w)_|_(?!\w)")
-HTML_ENTITIES = {"<": "&lt;", ">": "&gt;"}
+# Not every Markdown engine honours a backslash before an angle bracket or a
+# tilde, so raw HTML and code fences are neutralized with entities. Underscores
+# inside a word are left alone.
+MARKDOWN_RE = re.compile(r"[\\`*\[\]<>]|(?<!\w)_|_(?!\w)|^~")
+# What would start a heading or a list, up to where a backslash stops it.
+BLOCK_RE = re.compile(r"^(?:(?=[#+-])|\d+(?=[.)](?:\s|$)))")
+HTML_ENTITIES = {"<": "&lt;", ">": "&gt;", "~": "&#126;"}
 
 
 class ListingError(ValueError):
@@ -60,7 +63,8 @@ def _slug(title: str) -> str:
 
 def _escape(text: str) -> str:
     """Manifests are third-party data: show their text literally."""
-    return MARKDOWN_RE.sub(lambda m: HTML_ENTITIES.get(m[0], f"\\{m[0]}"), text)
+    escaped = MARKDOWN_RE.sub(lambda m: HTML_ENTITIES.get(m[0], f"\\{m[0]}"), text)
+    return BLOCK_RE.sub(r"\g<0>\\", escaped)
 
 
 def _as_sentence(text: str) -> str:

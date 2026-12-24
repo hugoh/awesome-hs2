@@ -1,4 +1,5 @@
 import tomllib
+from html import unescape
 
 import pytest
 import yaml
@@ -59,6 +60,14 @@ def test_manifest_text_cannot_inject_markup(field):
     assert "<img" not in html
     assert 'href="javascript' not in html
     assert "<em>" not in html
+
+
+@pytest.mark.parametrize(
+    "text", ["~~~ x", "# x", "#x", "- x", "+ x", "1. x", "1) x", "- - -", "---", "> x", "* x"]
+)
+def test_a_description_cannot_start_a_block(text):
+    html = markdown(_pages(description=text)["text.md"], extensions=["fenced_code"])
+    assert f"<p>{text}.</p>" in unescape(html)
 
 
 def test_command_replaces_previously_generated_pages(project):

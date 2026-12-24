@@ -81,6 +81,8 @@ def test_disambiguates_spoons_sharing_a_name_with_their_owner():
             r"See \[me\](http://evil) &lt;b&gt;\*now\*&lt;/b&gt;.",
         ),
         ("Uses hs_menu and _x_", r"Uses hs_menu and \_x\_."),
+        ("~5 minutes", "&#126;5 minutes."),
+        ("1.5 times", "1.5 times."),
     ],
 )
 def test_normalizes_and_escapes_manifest_descriptions(manifest, expected):
