@@ -16,6 +16,8 @@ from typing import Any
 MANIFEST_RE = re.compile(r"^(?P<dir>(?:(?:Spoons/)?[^/]+/)?)spoon\.json$")
 EMAIL_RE = re.compile(r"\s*[<(]?[^\s<>()]+@[^\s<>()]+[>)]?")
 REQUIRED_FIELDS = ("name", "author", "version", "description")
+# Longer than any real field, and short enough to keep reports and regexes in check.
+MAX_TEXT = 500
 
 
 @dataclass(frozen=True)
@@ -42,14 +44,18 @@ def find_spoons(paths: Iterable[str]) -> list[SpoonLocation]:
 
 
 def _text(value: Any) -> str:
-    return " ".join(value.split()) if isinstance(value, str) else ""
+    if not isinstance(value, str):
+        return ""
+    # JSON can escape half of a surrogate pair, which can't be written as UTF-8.
+    text = " ".join(value.encode(errors="replace").decode().split())
+    return text if len(text) <= MAX_TEXT else f"{text[: MAX_TEXT - 1]}…"
 
 
 def parse_manifest(text: str) -> tuple[dict[str, str | None], tuple[str, ...]]:
     """Return (manifest fields, reasons Hammerspoon 2 would refuse to load it)."""
     try:
         raw = json.loads(text)
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):  # invalid, or a number or nesting beyond Python's limits
         raw = None
     is_object = isinstance(raw, dict)
     data = raw if is_object else {}
