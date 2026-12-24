@@ -46,6 +46,9 @@ def find_mistakes(
                 mistakes.append(f"{repo}: {name} is both listed and ignored")
             if curated["category"] not in category_keys:
                 mistakes.append(f"{repo}: {name} has unknown category {curated['category']!r}")
+            published = [s for s in catalog.get(repo, {}).get("spoons", []) if s["name"] == name]
+            if len(published) > 1:
+                mistakes.append(f"{repo}: {name} is the name of several spoons")
             spoon = _find(catalog, repo, name)
             if spoon is None:
                 mistakes.append(f"{repo}: {name} is no longer published")
@@ -91,7 +94,7 @@ def _entry(repo_name: str, repo: dict[str, Any], spoon: dict[str, Any], curated:
 def build_listing(
     catalog: Catalog, listed: Listed, ignored: Ignored, categories: list[dict[str, str]]
 ) -> list[dict[str, Any]]:
-    """Return one section per non-empty category, ready to render."""
+    """Return one section per category, ready to render."""
     mistakes = find_mistakes(catalog, listed, ignored, categories)
     if mistakes:
         raise ListingError("\n".join(mistakes))
@@ -108,7 +111,7 @@ def build_listing(
             entry["display_name"] = f"{entry['source'].split('/')[0]}/{entry['display_name']}"
     entries.sort(key=lambda e: (e["name"].lower(), e["source"].lower()))
 
-    sections = [
+    return [
         {
             "key": category["key"],
             "title": category["title"],
@@ -117,7 +120,6 @@ def build_listing(
         }
         for category in categories
     ]
-    return [section for section in sections if section["entries"]]
 
 
 def find_pending(

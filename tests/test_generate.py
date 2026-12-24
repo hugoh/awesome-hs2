@@ -28,6 +28,12 @@ def test_renders_a_linked_table_of_contents_and_entries():
     assert "- [B](https://github.com/x/B) - Does it. From `x/all`.\n" in readme
 
 
+def test_leaves_out_empty_categories():
+    text = {"title": "Text", "slug": "text", "entries": [_entry("A")]}
+    empty = {"title": "Empty", "slug": "empty", "entries": []}
+    assert "Empty" not in render([text, empty])
+
+
 def _run(project, command):
     return main(["--root", str(project), command])
 

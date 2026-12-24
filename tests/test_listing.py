@@ -10,7 +10,6 @@ def _spoon(name, path="", **overrides):
         "name": name,
         "path": path,
         "author": "Jane",
-        "version": "1.0.0",
         "description": "Does it",
         "minimum_hs_version": None,
         "problems": [],
@@ -46,10 +45,10 @@ def test_groups_spoons_by_category_in_declared_order_and_sorts_by_name():
     ]
 
 
-def test_leaves_out_empty_categories():
-    catalog = {"x/a": _repo("x/a", _spoon("A"))}
-    sections = build_listing(catalog, {"x/a": {"A": {"category": "text"}}}, {}, CATEGORIES)
-    assert [s["title"] for s in sections] == ["Text"]
+def test_spoons_sharing_a_name_in_one_repo_are_a_mistake():
+    catalog = {"x/a": _repo("x/a", _spoon("A", "A.spoon2"), _spoon("A", "B.spoon2"))}
+    with pytest.raises(ListingError, match="x/a: A is the name of several spoons"):
+        build_listing(catalog, {"x/a": {"A": {"category": "text"}}}, {}, CATEGORIES)
 
 
 def test_links_a_dedicated_repo_directly_and_a_bundled_spoon_to_its_directory():

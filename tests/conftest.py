@@ -19,7 +19,6 @@ def project(tmp_path):
         "name": "A",
         "path": "",
         "author": "Jane",
-        "version": "1",
         "description": "Does it",
         "minimum_hs_version": None,
         "problems": [],

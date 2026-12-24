@@ -5,7 +5,7 @@
 ## Contents
 
 - [Installing a Spoon](#installing-a-spoon)
-% for section in sections
+% for section in sections if section.entries
 - [{{ section.title }}](#{{ section.slug }})
 % endfor
 
@@ -13,7 +13,7 @@
 
 % include "installing.md.j2"
 
-% for section in sections
+% for section in sections if section.entries
 ## {{ section.title }}
 
 % for entry in section.entries
