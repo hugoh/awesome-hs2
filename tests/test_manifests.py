@@ -5,6 +5,7 @@ import pytest
 from awesome_hs2_tools.manifests import MAX_TEXT, SpoonLocation, find_spoons, parse_manifest
 
 VALID = {"name": "Foo", "author": "Jane", "version": "1.0.0", "description": "Does foo."}
+PARSED = {"name": "Foo", "author": "Jane", "description": "Does foo."}
 
 
 def test_finds_a_repo_dedicated_to_one_spoon():
@@ -49,7 +50,7 @@ def test_flags_a_spoon_without_init_js():
 
 def test_parses_a_valid_manifest():
     manifest, problems = parse_manifest(json.dumps(VALID | {"minimumHSVersion": "1.0.0-beta.5"}))
-    assert manifest == VALID | {"minimum_hs_version": "1.0.0-beta.5"}
+    assert manifest == PARSED | {"minimum_hs_version": "1.0.0-beta.5"}
     assert problems == ()
 
 
@@ -98,7 +99,7 @@ def test_replaces_text_that_cannot_be_encoded():
     assert manifest["description"] == "Does ? foo."
 
 
-@pytest.mark.parametrize("field", ["name", "author", "version", "description"])
+@pytest.mark.parametrize("field", ["name", "author", "description"])
 def test_shortens_overlong_text(field):
     manifest, problems = parse_manifest(json.dumps(VALID | {field: "a" * 1_000_000}))
     assert manifest[field] == "a" * (MAX_TEXT - 1) + "…"

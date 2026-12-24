@@ -63,7 +63,6 @@ async def test_builds_one_sorted_catalog_from_both_topics(github, client):
                 "name": "One",
                 "path": "",
                 "author": "Jane",
-                "version": "1.0.0",
                 "description": "Foo.",
                 "minimum_hs_version": None,
                 "problems": [],
@@ -155,10 +154,8 @@ async def test_includes_listed_repos_that_lost_their_topic(github, monkeypatch, 
     assert list(result) == ["A/One.spoon2", "x/bundle", "x/untagged"]
 
 
-def test_cli_writes_the_catalog(github, tmp_path, capsys):
-    (tmp_path / "data").mkdir()
-    (tmp_path / "data/spoons.yaml").write_text("x/bundle:\n  Zed: {category: text}\n")
-    assert main(["--root", str(tmp_path), "catalog"]) == 0
-    written = json.loads((tmp_path / "data/catalog.json").read_text())
+def test_cli_writes_the_catalog(github, project):
+    (project / "data/spoons.yaml").write_text("x/bundle:\n  Zed: {category: text}\n")
+    assert main(["--root", str(project), "discover"]) == 0
+    written = json.loads((project / "data/catalog.json").read_text())
     assert list(written) == ["A/One.spoon2", "x/bundle"]
-    assert "3 spoons in 2 repos" in capsys.readouterr().out

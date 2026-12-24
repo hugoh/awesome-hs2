@@ -13,13 +13,6 @@ from awesome_hs2_tools.project import DEFAULT_ROOT, Project
 from awesome_hs2_tools.site import write_pages
 
 
-def _catalog(project: Project) -> int:
-    catalog = asyncio.run(refresh(project.catalog_path, project.listed()))
-    count = sum(len(repo["spoons"]) for repo in catalog.values())
-    print(f"{count} spoons in {len(catalog)} repos")
-    return 0
-
-
 def _discover(project: Project) -> int:
     previous, listed = project.catalog(), project.listed()
     catalog = asyncio.run(refresh(project.catalog_path, listed))
@@ -54,7 +47,6 @@ def _site(project: Project) -> int:
 
 
 COMMANDS = {
-    "catalog": (_catalog, "Refresh data/catalog.json from GitHub"),
     "discover": (_discover, "Refresh the catalog, and report what needs a decision"),
     "pending": (_pending, "Print spoons that are neither listed nor ignored"),
     "generate": (_generate, "Render README.md"),

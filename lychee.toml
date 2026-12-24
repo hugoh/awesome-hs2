@@ -1,6 +1,6 @@
 # Shared lychee settings, loaded automatically from the repo root by both
-# CI (.github/workflows/link-check.yml) and hk (hk.pkl). CI-only flags (cache,
-# markdown output) stay on the workflow's command line.
+# CI (.github/workflows/link-check.yml) and hk (hk.pkl). The CI-only
+# markdown output flag stays on the workflow's command line.
 
 no_progress = true
 max_retries = 3

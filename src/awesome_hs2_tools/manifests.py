@@ -66,6 +66,7 @@ def parse_manifest(text: str) -> tuple[dict[str, str | None], tuple[str, ...]]:
     else:
         problems = ("spoon.json is not a JSON object",)
 
+    del manifest["version"]  # required, but not shown: storing it would only add noise to diffs
     manifest["author"] = EMAIL_RE.sub("", manifest["author"] or "").strip()
     manifest["minimum_hs_version"] = _text(data.get("minimumHSVersion")) or None
     return manifest, problems

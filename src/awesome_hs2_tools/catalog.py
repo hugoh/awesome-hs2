@@ -11,9 +11,8 @@ from typing import Any
 
 from asyncgh import GhError, GhRateLimitError, GitHubClient
 
-from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic
+from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic, parallel_map
 from awesome_hs2_tools.manifests import SpoonLocation, find_spoons, parse_manifest
-from awesome_hs2_tools.progress import parallel_map
 
 # Hammerspoon's docs recommend hammerspoon2-spoon, but some Spoon repositories
 # only carry the general topic.
@@ -60,7 +59,7 @@ async def build_catalog(
         except GhError as error:
             return keep_previous(name, error)
 
-    for repo in await parallel_map(find_repo, untagged, description="Reading listed repositories"):
+    for repo in await parallel_map(find_repo, untagged):
         if repo:
             repos[repo["full_name"]] = repo
 
@@ -74,7 +73,7 @@ async def build_catalog(
         return sorted(spoons, key=lambda s: s["name"].lower())
 
     names = list(repos)
-    spoons_by_repo = await parallel_map(read_repo, names, description="Reading repositories")
+    spoons_by_repo = await parallel_map(read_repo, names)
     catalog = kept | {
         name: {
             "url": repos[name]["html_url"],

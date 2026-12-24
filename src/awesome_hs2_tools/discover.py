@@ -8,7 +8,7 @@ from awesome_hs2_tools.listing import Catalog, Ignored, Listed, find_mistakes, f
 
 # GitHub refuses an issue body over 65,536 characters.
 MAX_REPORT = 60_000
-CUT_NOTE = "\n\nThe rest was left out: run `mise run catalog`, then `mise run pending`."
+CUT_NOTE = "\n\nThe rest was left out: run `mise run discover`, then `mise run pending`."
 
 
 def _code(text: str) -> str:
