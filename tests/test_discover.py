@@ -86,4 +86,7 @@ def test_a_long_report_is_cut_between_lines_to_fit_in_an_issue():
     assert report.startswith("## Fix the list")
     *lines, blank, note = report.splitlines()
     assert lines[-1].endswith("`")
-    assert (blank, note) == ("", "The rest was left out: run `mise run catalog`, then `mise run pending`.")
+    assert (blank, note) == (
+        "",
+        "The rest was left out: run `mise run catalog`, then `mise run pending`.",
+    )
