@@ -279,6 +279,20 @@
       }
     ]
   },
+  "cowcfj/PopMenu.spoon2": {
+    "url": "https://github.com/cowcfj/PopMenu.spoon2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "PopMenu",
+        "author": "cowcfj",
+        "description": "PopClip-style text selection floating badge with hover native dropdown menu, visual preferences UI, and smart actions for Hammerspoon 2.",
+        "minimum_hs_version": null,
+        "path": "PopMenu.spoon2",
+        "problems": []
+      }
+    ]
+  },
   "dmgerman/hammer2spoons": {
     "url": "https://github.com/dmgerman/hammer2spoons",
     "archived": false,
@@ -551,7 +565,7 @@
         "name": "AppBadgeWatcher",
         "author": "Hugo Haas",
         "description": "Dock badge counts of chosen apps in the menu bar",
-        "minimum_hs_version": "1.0.0-beta.4",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
@@ -565,7 +579,7 @@
         "name": "AppLauncher",
         "author": "Hugo Haas",
         "description": "Hotkeys that launch or focus apps, open files or URLs, or run functions",
-        "minimum_hs_version": "1.0.0-beta.4",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
@@ -593,7 +607,7 @@
         "name": "AudioPilot",
         "author": "Hugo Haas",
         "description": "Switches audio devices according to a priority list",
-        "minimum_hs_version": "1.0.0-beta.4",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
@@ -635,7 +649,7 @@
         "name": "ClaudeWatcher",
         "author": "Hugo Haas",
         "description": "Claude Code sessions in the menu bar: waiting, busy or idle",
-        "minimum_hs_version": "2.0.0-rc.2",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
@@ -677,7 +691,7 @@
         "name": "ProcessWatcher",
         "author": "Hugo Haas",
         "description": "Alerts on processes that hog CPU or memory",
-        "minimum_hs_version": "1.0.0-beta.5",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
@@ -691,7 +705,7 @@
         "name": "RangeLock",
         "author": "Hugo Haas",
         "description": "Lock the Mac when your Bluetooth devices go out of range",
-        "minimum_hs_version": "1.0.0-beta.8",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
@@ -705,7 +719,7 @@
         "name": "TeamsControl",
         "author": "Hugo Haas",
         "description": "Toggle the Microsoft Teams microphone from any app, and see whether it worked",
-        "minimum_hs_version": "1.0.0-beta.6",
+        "minimum_hs_version": "2.0.0",
         "path": "",
         "problems": []
       }
