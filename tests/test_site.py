@@ -44,7 +44,10 @@ def test_a_category_page_links_to_the_spoon_and_shows_its_details():
     assert page.startswith(f"# Clipboard & Text\n\n{NOTICE}\n\n## A\n\nDoes it.\n")
     assert "[x/all](https://github.com/x/all/tree/HEAD/A.spoon2)" in page
     assert "by Jane" in page
-    assert "Hammerspoon 2 1.0.0-beta.5 or later" in page
+    assert (
+        '<span style="color: var(--md-default-fg-color--light)">'
+        "· needs Hammerspoon 2 1.0.0-beta.5 or later</span>"
+    ) in page
 
 
 def test_an_empty_category_has_a_page_for_the_navigation_but_no_link_from_the_home_page():
