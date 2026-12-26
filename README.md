@@ -56,6 +56,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [CopyPath](https://github.com/treyg/hs2-spoons/tree/HEAD/CopyPath.spoon2) - Copies the path of the files selected in Finder, or of the document in the front window. From `treyg/hs2-spoons`.
 - [hs_clipboard-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_clipboard-gt.spoon2) - Keeps a history of the text and images copied to the clipboard, and copies an entry selected in a chooser back to the clipboard. From `dmgerman/hammer2spoons`.
 - [OTP](https://github.com/cmsj/Spoons2/tree/HEAD/OTP.spoon2) - Copies TOTP/HOTP one-time codes to the pasteboard. From `cmsj/Spoons2`.
+- [PopMenu](https://github.com/cowcfj/PopMenu.spoon2/tree/HEAD/PopMenu.spoon2) - Shows a PopClip-style menu of actions for the selected text, such as search, translate, copy as Markdown or change case. From `cowcfj/PopMenu.spoon2`.
 - [Snippets](https://github.com/treyg/hs2-spoons/tree/HEAD/Snippets.spoon2) - Text expansion that types real keystrokes, so it works in terminals too. From `treyg/hs2-spoons`.
 - [TypeSafariURL](https://github.com/cmsj/Spoons2/tree/HEAD/TypeSafariURL.spoon2) - Types the URL of Safari's frontmost document as keystrokes. From `cmsj/Spoons2`.
 

@@ -74,6 +74,10 @@ cmsj/Spoons2:
     category: text
   URLDispatcher:
     category: launchers
+cowcfj/PopMenu.spoon2:
+  PopMenu:
+    category: text
+    description: "Shows a PopClip-style menu of actions for the selected text, such as search, translate, copy as Markdown or change case."
 dmgerman/hammer2spoons:
   hs_appleMusic-gt:
     category: apps
