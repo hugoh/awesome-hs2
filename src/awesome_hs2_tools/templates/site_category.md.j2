@@ -1,5 +1,9 @@
 # {{ section.title }}
 
+% if section.entries
+Spoons are listed, not reviewed: read the code before you install one.
+
+% endif
 % for entry in section.entries
 ## {{ entry.display_name }}
 

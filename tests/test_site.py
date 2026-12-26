@@ -10,6 +10,7 @@ from awesome_hs2_tools.listing import build_listing
 from awesome_hs2_tools.project import DEFAULT_ROOT
 from awesome_hs2_tools.site import render_pages
 
+NOTICE = "Spoons are listed, not reviewed: read the code before you install one."
 HOSTILE = '<img src=x onerror="alert(1)"> [x](javascript:alert(1)) *b* `c`'
 
 
@@ -40,7 +41,7 @@ def test_writes_a_home_page_linking_to_each_category():
 
 def test_a_category_page_links_to_the_spoon_and_shows_its_details():
     page = _pages(minimum_hs_version="1.0.0-beta.5")["text.md"]
-    assert page.startswith("# Clipboard & Text\n\n## A\n\nDoes it.\n")
+    assert page.startswith(f"# Clipboard & Text\n\n{NOTICE}\n\n## A\n\nDoes it.\n")
     assert "[x/all](https://github.com/x/all/tree/HEAD/A.spoon2)" in page
     assert "by Jane" in page
     assert "Hammerspoon 2 1.0.0-beta.5 or later" in page
