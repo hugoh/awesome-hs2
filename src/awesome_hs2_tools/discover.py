@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from awesome_hs2_tools.listing import Catalog, Ignored, Listed, find_mistakes, find_pending
+from awesome_hs2_tools.listing import (
+    Catalog,
+    Ignored,
+    Listed,
+    find_broken,
+    find_mistakes,
+    find_pending,
+)
 
 # GitHub refuses an issue body over 65,536 characters.
 MAX_REPORT = 60_000
@@ -25,6 +32,47 @@ def _pending_line(catalog: Catalog, repo: str, spoon: dict[str, Any]) -> str:
     return line
 
 
+def _names(catalog: Catalog) -> set[tuple[str, str]]:
+    return {(repo, spoon["name"]) for repo, r in catalog.items() for spoon in r["spoons"]}
+
+
+def _count(number: int, what: str) -> str:
+    return f"{number} {what.format(s='' if number == 1 else 's')}"
+
+
+def summarize(
+    previous: Catalog, catalog: Catalog, listed: Listed, ignored: Ignored
+) -> dict[str, str]:
+    """What the workflow acts on. Only counts and flags: no third-party text."""
+    known = _names(previous)
+    pending = find_pending(catalog, listed, ignored)
+    new = [spoon for repo, spoon in pending if (repo, spoon["name"]) not in known]
+    uninstallable = [spoon for spoon in new if spoon["problems"]]
+    counts = {
+        "new Spoon{s}": len(new) - len(uninstallable),
+        "new Spoon{s} that can't be installed yet": len(uninstallable),
+        "listed Spoon{s} broke": len(
+            set(find_broken(catalog, listed)) - set(find_broken(previous, listed))
+        ),
+    }
+
+    def authors(source: Catalog) -> dict[tuple[str, str], str]:
+        return {
+            (repo, spoon["name"]): spoon.get("author", "")
+            for repo, r in source.items()
+            for spoon in r["spoons"]
+            if spoon["name"] in listed.get(repo, {})
+        }
+
+    before, after = authors(previous), authors(catalog)
+    authors_changed = any(before[key] != after[key] for key in before.keys() & after.keys())
+    return {
+        "news": ", ".join(_count(number, what) for what, number in counts.items() if number),
+        "uninstallable": str(sum(bool(spoon["problems"]) for _, spoon in pending)),
+        "authors_changed": str(authors_changed).lower(),
+    }
+
+
 def render_report(
     previous: Catalog,
     catalog: Catalog,
@@ -33,7 +81,7 @@ def render_report(
     categories: list[dict[str, str]],
 ) -> str:
     """Return a Markdown report, or an empty string if nobody needs to act."""
-    known = {(repo, spoon["name"]) for repo, r in previous.items() for spoon in r["spoons"]}
+    known = _names(previous)
     pending = find_pending(catalog, listed, ignored)
     installable = [(repo, spoon) for repo, spoon in pending if not spoon["problems"]]
     broken = [(repo, spoon) for repo, spoon in pending if spoon["problems"]]
@@ -41,15 +89,18 @@ def render_report(
     def is_new(item: tuple[str, dict[str, Any]]) -> bool:
         return (item[0], item[1]["name"]) not in known
 
-    mistakes = find_mistakes(catalog, listed, ignored, categories)
-    if not mistakes and not installable and not any(map(is_new, broken)):
+    to_fix = [
+        *find_mistakes(catalog, listed, ignored, categories),
+        *find_broken(catalog, listed),
+    ]
+    if not to_fix and not installable and not any(map(is_new, broken)):
         return ""
 
     def lines(items: list[tuple[str, dict[str, Any]]]) -> list[str]:
         return [_pending_line(catalog, repo, spoon) for repo, spoon in items]
 
     sections = {
-        "Fix the list": [f"- {_code(mistake)}" for mistake in mistakes],
+        "Fix the list": [f"- {_code(mistake)}" for mistake in to_fix],
         "New": lines([item for item in installable if is_new(item)]),
         "Still pending": lines([item for item in installable if not is_new(item)]),
         "Can't be installed yet": lines(broken),

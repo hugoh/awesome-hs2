@@ -12,13 +12,12 @@ from typing import Any
 from asyncgh import GhError, GhRateLimitError, GitHubClient
 
 from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic, parallel_map
+from awesome_hs2_tools.listing import Catalog, Listed, keep_broken
 from awesome_hs2_tools.manifests import SpoonLocation, find_spoons, parse_manifest
 
 # Hammerspoon's docs recommend hammerspoon2-spoon, but some Spoon repositories
 # only carry the general topic.
 TOPICS = ("hammerspoon2", "hammerspoon2-spoon")
-
-type Catalog = dict[str, dict[str, Any]]
 
 
 async def _read_spoon(client: GitHubClient, repo: str, location: SpoonLocation) -> dict[str, Any]:
@@ -86,10 +85,11 @@ async def build_catalog(
     return {name: catalog[name] for name in sorted(catalog, key=str.lower)}
 
 
-async def refresh(path: Path, listed_repos: Iterable[str]) -> Catalog:
+async def refresh(path: Path, listed: Listed) -> Catalog:
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     async with GitHubClient() as client:
-        catalog = await build_catalog(client, listed_repos, previous)
+        catalog = await build_catalog(client, listed, previous)
+    catalog = keep_broken(previous, catalog, listed)
     # Encoded first, so that failing to doesn't leave the file empty.
     path.write_bytes((json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode())
     return catalog

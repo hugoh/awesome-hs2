@@ -6,19 +6,23 @@ import sys
 from pathlib import Path
 
 from awesome_hs2_tools.catalog import refresh
-from awesome_hs2_tools.discover import render_report
+from awesome_hs2_tools.discover import render_report, summarize
 from awesome_hs2_tools.generate import generate, is_current
 from awesome_hs2_tools.listing import ListingError, find_pending
 from awesome_hs2_tools.project import DEFAULT_ROOT, Project
 from awesome_hs2_tools.site import write_pages
 
 
-def _discover(project: Project) -> int:
-    previous, listed = project.catalog(), project.listed()
+def _discover(project: Project, github_output: Path | None = None) -> int:
+    previous, listed, ignored = project.catalog(), project.listed(), project.ignored()
     catalog = asyncio.run(refresh(project.catalog_path, listed))
-    report = render_report(previous, catalog, listed, project.ignored(), project.categories())
+    report = render_report(previous, catalog, listed, ignored, project.categories())
     if report:
         print(report)
+    if github_output:
+        summary = summarize(previous, catalog, listed, ignored)
+        with github_output.open("a", encoding="utf-8") as output:
+            output.writelines(f"{key}={value}\n" for key, value in summary.items())
     return 0
 
 
@@ -60,12 +64,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     subparsers = parser.add_subparsers(dest="command", required=True)
     for name, (_, description) in COMMANDS.items():
-        subparsers.add_parser(name, help=description)
-    args = parser.parse_args(argv)
-
-    run, _ = COMMANDS[args.command]
+        subparser = subparsers.add_parser(name, help=description)
+        if name == "discover":
+            subparser.add_argument(
+                "--github-output", type=Path, help="also append a summary, as GitHub step outputs"
+            )
+    options = vars(parser.parse_args(argv))
+    root = options.pop("root")
+    run, _ = COMMANDS[options.pop("command")]
     try:
-        return run(Project(args.root))
+        return run(Project(root), **options)
     except ListingError as error:
         print(error, file=sys.stderr)
         return 1

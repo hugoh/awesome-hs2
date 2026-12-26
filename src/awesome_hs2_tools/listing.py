@@ -29,6 +29,51 @@ def _find(catalog: Catalog, repo: str, name: str) -> dict[str, Any] | None:
     return next((s for s in spoons if s["name"] == name), None)
 
 
+def find_breakage(catalog: Catalog, repo: str, name: str) -> str | None:
+    """Why the author's current repository no longer offers a usable spoon, if so."""
+    published = [s for s in catalog.get(repo, {}).get("spoons", []) if s["name"] == name]
+    if not published:
+        return "is no longer published"
+    if len(published) > 1:
+        return "is the name of several spoons"
+    if catalog[repo]["archived"]:
+        return "is archived"
+    if published[0]["problems"]:
+        return f"cannot be installed: {'; '.join(published[0]['problems'])}"
+    return None
+
+
+def keep_broken(previous: Catalog, catalog: Catalog, listed: Listed) -> Catalog:
+    """Give listed spoons that broke their last good entry back, marked as broken.
+
+    That way they stay on the list, and don't hold up the others, until someone decides.
+    """
+    result = dict(catalog)
+    for repo, spoons in listed.items():
+        for name in spoons:
+            reason = find_breakage(catalog, repo, name)
+            before = _find(previous, repo, name)
+            if reason is None or before is None:
+                continue
+            if "broken" not in before and find_breakage(previous, repo, name):
+                continue  # never worked, so there is no good entry to keep
+            current = result.get(repo, previous[repo] | {"spoons": []})
+            others = [s for s in current["spoons"] if s["name"] != name]
+            kept = [*others, before | {"broken": reason}]
+            result[repo] = current | {"spoons": sorted(kept, key=lambda s: s["name"].lower())}
+    return {name: result[name] for name in sorted(result, key=str.lower)}
+
+
+def find_broken(catalog: Catalog, listed: Listed) -> list[str]:
+    """Listed spoons that `keep_broken` is holding at their last good entry."""
+    return [
+        f"{repo}: {name} {spoon['broken']}"
+        for repo, spoons in listed.items()
+        for name in spoons
+        if (spoon := _find(catalog, repo, name)) and "broken" in spoon
+    ]
+
+
 def _is_ignored(ignored: Ignored, repo: str, name: str) -> bool:
     entry = ignored.get(repo, {})
     return isinstance(entry, str) or name in entry
@@ -37,7 +82,10 @@ def _is_ignored(ignored: Ignored, repo: str, name: str) -> bool:
 def find_mistakes(
     catalog: Catalog, listed: Listed, ignored: Ignored, categories: list[dict[str, str]]
 ) -> list[str]:
-    """Contradictions between the curated lists, or with what is still published."""
+    """Contradictions between the curated lists, or with what was ever published.
+
+    Not the spoons that broke after they were listed: see `find_broken`.
+    """
     category_keys = {category["key"] for category in categories}
     mistakes = []
     for repo, spoons in listed.items():
@@ -46,17 +94,9 @@ def find_mistakes(
                 mistakes.append(f"{repo}: {name} is both listed and ignored")
             if curated["category"] not in category_keys:
                 mistakes.append(f"{repo}: {name} has unknown category {curated['category']!r}")
-            published = [s for s in catalog.get(repo, {}).get("spoons", []) if s["name"] == name]
-            if len(published) > 1:
-                mistakes.append(f"{repo}: {name} is the name of several spoons")
-            spoon = _find(catalog, repo, name)
-            if spoon is None:
-                mistakes.append(f"{repo}: {name} is no longer published")
-            elif catalog[repo]["archived"]:
-                mistakes.append(f"{repo}: {name} is archived")
-            elif spoon["problems"]:
-                reasons = "; ".join(spoon["problems"])
-                mistakes.append(f"{repo}: {name} cannot be installed: {reasons}")
+            is_kept = "broken" in (_find(catalog, repo, name) or {})
+            if not is_kept and (reason := find_breakage(catalog, repo, name)):
+                mistakes.append(f"{repo}: {name} {reason}")
     return mistakes
 
 
@@ -131,6 +171,7 @@ def find_pending(
         for repo_name, repo in catalog.items()
         if not repo["archived"]
         for spoon in repo["spoons"]
-        if spoon["name"] not in listed.get(repo_name, {})
+        if "broken" not in spoon  # taken off the list since: the next refresh drops it
+        and spoon["name"] not in listed.get(repo_name, {})
         and not _is_ignored(ignored, repo_name, spoon["name"])
     ]

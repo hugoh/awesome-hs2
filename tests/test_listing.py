@@ -1,6 +1,6 @@
 import pytest
 
-from awesome_hs2_tools.listing import ListingError, build_listing, find_pending
+from awesome_hs2_tools.listing import ListingError, build_listing, find_broken, find_pending
 
 CATEGORIES = [{"key": "windows", "title": "Windows"}, {"key": "text", "title": "Text"}]
 
@@ -135,3 +135,16 @@ def test_pending_is_whatever_is_neither_listed_ignored_nor_archived():
         ("x/a", "New"),
         ("x/bad", "Bad"),
     ]
+
+
+def test_a_listed_spoon_that_broke_stays_published_without_blocking_the_others():
+    broken = _spoon("Broken", broken="is archived")
+    catalog = {"x/a": _repo("x/a", _spoon("A")), "x/old": _repo("x/old", broken, archived=True)}
+    listed = {"x/a": {"A": {"category": "text"}}, "x/old": {"Broken": {"category": "text"}}}
+    assert [e["name"] for e in _entries(catalog, listed)] == ["A", "Broken"]
+    assert find_broken(catalog, listed) == ["x/old: Broken is archived"]
+
+
+def test_a_broken_spoon_taken_off_the_list_is_not_pending():
+    catalog = {"x/a": _repo("x/a", _spoon("A", broken="is no longer published"))}
+    assert find_pending(catalog, {}, {}) == []
