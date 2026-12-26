@@ -41,7 +41,7 @@ To add one:
 
 Twice a month, [`discovery.yml`](.github/workflows/discovery.yml) refreshes the catalog. It opens:
 
-- a pull request, if anything published has changed. Review the README changes before merging, since descriptions come from the Spoons' authors.
+- a pull request, if anything published has changed. It merges itself once its checks pass, unless `README.md` changed: review that text before merging, since descriptions come from the Spoons' authors.
 - a `discovery-report` issue, if there are Spoons to triage or listed ones that broke. When a listed Spoon broke, the pull request's checks fail too.
 
 To triage, work on your own branch rather than the pull request's, which the next run overwrites: run `mise run discover`, edit `data/spoons.yaml` or `data/ignored.yaml`, then run `mise run generate`. The next run closes whatever that settled.
