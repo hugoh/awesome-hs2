@@ -89,6 +89,8 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
+      # New README text comes from the spoons' authors, so it waits for a review.
+      # Without any, the pull request merges itself once its checks pass.
       - name: Open or update the refresh pull request
         if: steps.changes.outputs.found == 'true'
         env:
@@ -96,12 +98,27 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          readme_changed=true
+          if git diff --quiet -- README.md; then
+            readme_changed=false
+          fi
+
+          # Before pushing: an earlier run may have left auto-merge on.
+          pr=$(gh api "$REFRESH_PRS" --jq '.[0].number // empty')
+          auto_merge=$(gh api "$REFRESH_PRS" --jq '.[0].auto_merge // empty')
+          if [ "$readme_changed" = true ] && [ -n "$auto_merge" ]; then
+            gh pr merge "$pr" --disable-auto
+          fi
+
           git switch -c "$BRANCH"
           git commit -m "chore: refresh the spoon catalog" -- data/catalog.json README.md
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$BRANCH"
 
-          if [ -z "$(gh api "$REFRESH_PRS" --jq '.[].number')" ]; then
-            gh pr create --base main --head "$BRANCH" \
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --base main --head "$BRANCH" \
               --title "chore: refresh the spoon catalog" \
-              --body "Published spoons changed. Review any new README text: it comes from the spoons' authors."
+              --body "Published spoons changed. Review any new README text: it comes from the spoons' authors. If README.md is unchanged, this merges itself once its checks pass.")
+          fi
+          if [ "$readme_changed" = false ]; then
+            gh pr merge "$pr" --auto --squash || echo "::warning::could not turn on auto-merge"
           fi
