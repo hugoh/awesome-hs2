@@ -11,7 +11,6 @@ def _spoon(name, path="", **overrides):
         "path": path,
         "author": "Jane",
         "description": "Does it",
-        "minimum_hs_version": None,
         "problems": [],
     } | overrides
 

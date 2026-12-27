@@ -51,7 +51,7 @@ def _text(value: Any) -> str:
     return text if len(text) <= MAX_TEXT else f"{text[: MAX_TEXT - 1]}…"
 
 
-def parse_manifest(text: str) -> tuple[dict[str, str | None], tuple[str, ...]]:
+def parse_manifest(text: str) -> tuple[dict[str, str], tuple[str, ...]]:
     """Return (manifest fields, reasons Hammerspoon 2 would refuse to load it)."""
     try:
         raw = json.loads(text)
@@ -60,13 +60,12 @@ def parse_manifest(text: str) -> tuple[dict[str, str | None], tuple[str, ...]]:
     is_object = isinstance(raw, dict)
     data = raw if is_object else {}
 
-    manifest: dict[str, str | None] = {field: _text(data.get(field)) for field in REQUIRED_FIELDS}
+    manifest = {field: _text(data.get(field)) for field in REQUIRED_FIELDS}
     if is_object:
         problems = tuple(f"spoon.json has no valid {f}" for f in REQUIRED_FIELDS if not manifest[f])
     else:
         problems = ("spoon.json is not a JSON object",)
 
     del manifest["version"]  # required, but not shown: storing it would only add noise to diffs
-    manifest["author"] = EMAIL_RE.sub("", manifest["author"] or "").strip()
-    manifest["minimum_hs_version"] = _text(data.get("minimumHSVersion")) or None
+    manifest["author"] = EMAIL_RE.sub("", manifest["author"]).strip()
     return manifest, problems

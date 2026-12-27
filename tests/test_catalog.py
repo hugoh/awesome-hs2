@@ -64,7 +64,6 @@ async def test_builds_one_sorted_catalog_from_both_topics(github, client):
                 "path": "",
                 "author": "Jane",
                 "description": "Foo.",
-                "minimum_hs_version": None,
                 "problems": [],
             }
         ],

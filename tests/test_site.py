@@ -20,7 +20,6 @@ def _pages(name="A", **overrides):
         "path": "A.spoon2",
         "author": "Jane",
         "description": "Does it",
-        "minimum_hs_version": None,
         "problems": [],
     } | overrides
     repo = {"url": "https://github.com/x/all", "archived": False, "spoons": [spoon]}
@@ -40,14 +39,10 @@ def test_writes_a_home_page_linking_to_each_category():
 
 
 def test_a_category_page_links_to_the_spoon_and_shows_its_details():
-    page = _pages(minimum_hs_version="1.0.0-beta.5")["text.md"]
+    page = _pages()["text.md"]
     assert page.startswith(f"# Clipboard & Text\n\n{NOTICE}\n\n## A\n\nDoes it.\n")
     assert "[x/all](https://github.com/x/all/tree/HEAD/A.spoon2)" in page
     assert "by Jane" in page
-    assert (
-        '<span style="color: var(--md-default-fg-color--light)">'
-        "· needs Hammerspoon 2 1.0.0-beta.5 or later</span>"
-    ) in page
 
 
 def test_an_empty_category_has_a_page_for_the_navigation_but_no_link_from_the_home_page():
@@ -60,13 +55,12 @@ def test_leaves_installing_to_each_spoons_own_instructions():
     assert not [page for page in _pages().values() if "hs.spoons.use(" in page]
 
 
-def test_leaves_out_unknown_details():
+def test_leaves_out_an_unknown_author():
     page = _pages(author="")["text.md"]
     assert "by " not in page
-    assert "or later" not in page
 
 
-@pytest.mark.parametrize("field", ["author", "description", "name", "minimum_hs_version"])
+@pytest.mark.parametrize("field", ["author", "description", "name"])
 def test_manifest_text_cannot_inject_markup(field):
     html = markdown(_pages(**{field: HOSTILE})["text.md"], extensions=["fenced_code"])
     assert "<img" not in html

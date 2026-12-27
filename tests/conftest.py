@@ -20,7 +20,6 @@ def project(tmp_path):
         "path": "",
         "author": "Jane",
         "description": "Does it",
-        "minimum_hs_version": None,
         "problems": [],
     }
     repo = {"url": "https://github.com/x/a", "archived": False}

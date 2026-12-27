@@ -126,7 +126,6 @@ def _entry(repo_name: str, repo: dict[str, Any], spoon: dict[str, Any], curated:
         "bundled": bool(path),
         "description": curated.get("description") or _as_sentence(spoon["description"]),
         "author": _escape(spoon["author"]),
-        "minimum_hs_version": _escape(spoon["minimum_hs_version"] or ""),
         "category": curated["category"],
     }
 

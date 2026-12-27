@@ -48,15 +48,9 @@ def test_flags_a_spoon_without_init_js():
     assert spoon.problems == ("init.js is missing",)
 
 
-def test_parses_a_valid_manifest():
+def test_keeps_only_the_published_fields_of_a_valid_manifest():
     manifest, problems = parse_manifest(json.dumps(VALID | {"minimumHSVersion": "1.0.0-beta.5"}))
-    assert manifest == PARSED | {"minimum_hs_version": "1.0.0-beta.5"}
-    assert problems == ()
-
-
-def test_minimum_version_is_optional():
-    manifest, problems = parse_manifest(json.dumps(VALID))
-    assert manifest["minimum_hs_version"] is None
+    assert manifest == PARSED
     assert problems == ()
 
 
