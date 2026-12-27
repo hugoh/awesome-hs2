@@ -73,7 +73,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 
 ## App Integrations
 
-- [Capture2Todoist](https://github.com/hugoh/Capture2Todoist.spoon2) - Turns the Fastmail message or web page you have open into a Todoist task.
+- [Capture2Todoist](https://github.com/hugoh/Capture2Todoist.spoon2) - Turns the Fastmail message, Obsidian note or web page you have open into a Todoist task.
 - [hs_appleMusic-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_appleMusic-gt.spoon2) - Controls Apple Music playback, volume and track information, and plays albums from a curated list (experimental). From `dmgerman/hammer2spoons`.
 - [Reminder](https://github.com/blagerweij/Spoons2/tree/HEAD/Reminder.spoon2) - Hotkey to create a new reminder in Reminders. From `blagerweij/Spoons2`.
 - [Slack](https://github.com/blagerweij/Spoons2/tree/HEAD/Slack.spoon2) - Hotkey to jump to a Slack channel from any application. From `blagerweij/Spoons2`.

@@ -566,7 +566,7 @@
       {
         "name": "Capture2Todoist",
         "author": "Hugo Haas",
-        "description": "Turns the Fastmail message or web page you have open into a Todoist task",
+        "description": "Turns the Fastmail message, Obsidian note or web page you have open into a Todoist task",
         "path": "",
         "problems": []
       }
