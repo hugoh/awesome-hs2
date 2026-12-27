@@ -2,6 +2,8 @@
 
 > A directory of Spoons for [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
 
+Last updated: 2026-12-27
+
 ## Contents
 
 - [Installing a Spoon](#installing-a-spoon)

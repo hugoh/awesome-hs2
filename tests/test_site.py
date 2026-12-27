@@ -6,8 +6,9 @@ import yaml
 from markdown import markdown
 
 from awesome_hs2_tools.cli import main
+from awesome_hs2_tools.generate import generate
 from awesome_hs2_tools.listing import build_listing
-from awesome_hs2_tools.project import DEFAULT_ROOT
+from awesome_hs2_tools.project import DEFAULT_ROOT, Project
 from awesome_hs2_tools.site import render_pages
 
 NOTICE = "Spoons are listed, not reviewed: read the code before you install one."
@@ -87,6 +88,13 @@ def test_command_replaces_previously_generated_pages(project):
     stale.write_text("old")
     assert main(["--root", str(project), "site"]) == 0
     assert {p.name for p in stale.parent.iterdir()} == {"index.md", "text.md"}
+
+
+def test_the_home_page_shows_the_date_recorded_in_the_readme(project):
+    generate(Project(project), today="2026-01-02")
+    assert main(["--root", str(project), "site"]) == 0
+    home = (project / "build/docs/index.md").read_text()
+    assert "\n\nLast updated: 2026-01-02\n\n## Browse" in home
 
 
 def test_navigation_matches_the_categories():
