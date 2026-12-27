@@ -35,10 +35,14 @@ def render(sections: list[dict[str, Any]]) -> str:
     return format_markdown(env.get_template("readme.md.j2").render(sections=sections))
 
 
-def render_project(project: Project) -> str:
-    return render(
-        build_listing(project.catalog(), project.listed(), project.ignored(), project.categories())
+def load_sections(project: Project) -> list[dict[str, Any]]:
+    return build_listing(
+        project.catalog(), project.listed(), project.ignored(), project.categories()
     )
+
+
+def render_project(project: Project) -> str:
+    return render(load_sections(project))
 
 
 def generate(project: Project) -> None:

@@ -1,3 +1,5 @@
+import pytest
+
 from awesome_hs2_tools.cli import main
 from awesome_hs2_tools.generate import render
 
@@ -55,3 +57,17 @@ def test_a_listing_mistake_is_reported_without_a_traceback(project, capsys):
 def test_pending_prints_spoons_awaiting_triage(project, capsys):
     assert _run(project, "pending") == 0
     assert capsys.readouterr().out == "x/a: New - Does it\n"
+
+
+@pytest.mark.parametrize(
+    ("spoons", "message"),
+    [
+        ("x/a:\n", "x/a: has no spoons under it"),
+        ("x/a:\n  A:\n", "x/a: A has no category"),
+        ("x/a:\n  A: {description: Hi}\n", "x/a: A has no category"),
+    ],
+)
+def test_an_incomplete_entry_is_reported_without_a_traceback(project, capsys, spoons, message):
+    (project / "data/spoons.yaml").write_text(spoons)
+    assert _run(project, "generate") == 1
+    assert capsys.readouterr().err == f"{message}\n"

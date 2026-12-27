@@ -67,13 +67,14 @@ async def test_paths_of_an_empty_repo_is_empty(github):
         assert await gh_paths(client, "x/empty") == []
 
 
-async def test_paths_warns_when_github_truncates_the_tree(github, capsys):
+async def test_paths_refuses_a_tree_cut_off_by_github(github):
     def handler(_):
         return httpx2.Response(200, json={"truncated": True, "tree": []})
 
     async with github(handler) as client:
-        await gh_paths(client, "x/huge")
-    assert "x/huge" in capsys.readouterr().err
+        with pytest.raises(GhError, match="x/huge") as error:
+            await gh_paths(client, "x/huge")
+    assert error.value.status_code == 200  # so that only this repository is skipped
 
 
 async def test_file_quotes_the_path_and_decodes_the_text(github):

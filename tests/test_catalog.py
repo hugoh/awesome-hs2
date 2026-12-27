@@ -88,7 +88,7 @@ async def test_a_failed_fetch_leaves_the_existing_catalog_untouched(github, monk
     path = tmp_path / "catalog.json"
     path.write_text("{}")
     with pytest.raises(GhError):
-        await catalog.refresh(path, {})
+        await catalog.refresh(path, {}, {})
     assert path.read_text() == "{}"
 
 
@@ -120,8 +120,7 @@ async def test_a_repo_that_cannot_be_read_keeps_its_previous_entry(github, monke
         for name in ("x/untagged", "x/bundle", "x/unrelated")
     }
     path = tmp_path / "catalog.json"
-    path.write_text(json.dumps(previous))
-    result = await catalog.refresh(path, {"x/untagged": {}})
+    result = await catalog.refresh(path, {"x/untagged": {}}, previous)
     assert list(result) == ["A/One.spoon2", "x/bundle", "x/untagged"]
     assert result["x/bundle"] == previous["x/bundle"]
     assert result["x/untagged"] == previous["x/untagged"]
@@ -139,7 +138,7 @@ async def test_a_catalog_that_cannot_be_encoded_leaves_the_existing_one_untouche
     path = tmp_path / "catalog.json"
     path.write_text("{}")
     with pytest.raises(UnicodeEncodeError):
-        await catalog.refresh(path, {})
+        await catalog.refresh(path, {}, {})
     assert path.read_text() == "{}"
 
 
@@ -166,9 +165,9 @@ LISTED = {"x/bundle": {"Zed": {"category": "text"}}}
 async def _refresh_twice(github, tmp_path, break_it, listed=LISTED):
     """Refresh, let the author break something, then refresh again."""
     path = tmp_path / "catalog.json"
-    before = await catalog.refresh(path, listed)
+    before = await catalog.refresh(path, listed, {})
     break_it(github["x/bundle"])
-    return before, await catalog.refresh(path, listed)
+    return before, await catalog.refresh(path, listed, before)
 
 
 def _spoon(result, repo="x/bundle", name="Zed"):
@@ -196,21 +195,21 @@ async def test_a_listed_spoon_that_broke_keeps_its_last_good_entry(
 
 
 async def test_a_listed_spoon_stays_broken_until_it_is_fixed(github, tmp_path):
-    before, _ = await _refresh_twice(github, tmp_path, lambda f: f.pop("Zed.spoon2/init.js"))
+    before, broken = await _refresh_twice(github, tmp_path, lambda f: f.pop("Zed.spoon2/init.js"))
     path = tmp_path / "catalog.json"
-    assert _spoon(await catalog.refresh(path, LISTED))["broken"]
+    still_broken = await catalog.refresh(path, LISTED, broken)
+    assert _spoon(still_broken)["broken"]
     github["x/bundle"]["Zed.spoon2/init.js"] = ""
-    assert _spoon(await catalog.refresh(path, LISTED)) == _spoon(before)
+    assert _spoon(await catalog.refresh(path, LISTED, still_broken)) == _spoon(before)
 
 
 async def test_a_listed_spoon_whose_repo_was_archived_is_flagged(github, tmp_path):
     path = tmp_path / "catalog.json"
     listed = {"A/One.spoon2": {"One": {"category": "text"}}}
-    previous = await catalog.refresh(path, listed)
-    previous["A/One.spoon2"]["archived"] = False
-    path.write_text(json.dumps(previous))
+    result = await catalog.refresh(path, listed, {})
+    result["A/One.spoon2"]["archived"] = False
     for _ in range(2):
-        result = await catalog.refresh(path, listed)
+        result = await catalog.refresh(path, listed, result)
         assert _spoon(result, "A/One.spoon2", "One")["broken"] == "is archived"
 
 
@@ -223,3 +222,32 @@ async def test_a_spoon_that_never_worked_is_not_kept(github, tmp_path):
 async def test_an_unlisted_spoon_that_broke_is_not_kept(github, tmp_path):
     _, after = await _refresh_twice(github, tmp_path, lambda f: f.clear(), listed={})
     assert "x/bundle" not in after
+
+
+async def test_a_directory_name_standing_in_for_the_spoon_name_is_cleaned(github, client):
+    github["x/bundle"] = {"a\n\n@someone\n\n.spoon2/spoon.json": "{}"}
+    [spoon] = (await catalog.build_catalog(client))["x/bundle"]["spoons"]
+    assert spoon["name"] == "a @someone"
+
+
+async def test_a_listed_spoon_whose_repo_github_blocked_is_flagged(github, monkeypatch, tmp_path):
+    path = tmp_path / "catalog.json"
+    before = await catalog.refresh(path, LISTED, {})
+    error = GhError("blocked", status_code=451)
+    monkeypatch.setattr(catalog, "gh_paths", _failing(catalog.gh_paths, "x/bundle", error))
+    after = await catalog.refresh(path, LISTED, before)
+    assert _spoon(after)["broken"] == "is no longer published"
+
+
+async def test_a_repo_with_too_many_spoons_is_read_only_in_part(github, client, capsys):
+    count = catalog.MAX_SPOONS_PER_REPO + 1
+    github["x/bundle"] = {f"S{i}.spoon2/spoon.json": _manifest(f"S{i}") for i in range(count)}
+    result = await catalog.build_catalog(client)
+    assert len(result["x/bundle"]["spoons"]) == catalog.MAX_SPOONS_PER_REPO
+    assert f"x/bundle has {count} spoons" in capsys.readouterr().err
+
+
+def test_cli_rebuilds_a_missing_catalog(github, project):
+    (project / "data/catalog.json").unlink()
+    assert main(["--root", str(project), "discover"]) == 0
+    assert (project / "data/catalog.json").exists()

@@ -15,6 +15,9 @@ type Ignored = dict[str, str | dict[str, str]]
 # tilde, so raw HTML and code fences are neutralized with entities. Underscores
 # inside a word are left alone.
 MARKDOWN_RE = re.compile(r"[\\`*\[\]<>]|(?<!\w)_|_(?!\w)|^~")
+# Where to break up web and email addresses, which some engines, and rumdl, turn
+# into links. GitHub sees through entities and backslashes, but not a comment.
+ADDRESS_RE = re.compile(r"(?<=:)(?=//)|(?<=www)(?=\.)|(?<=\S)(?=@)", re.IGNORECASE)
 # What would start a heading or a list, up to where a backslash stops it.
 BLOCK_RE = re.compile(r"^(?:(?=[#+-])|\d+(?=[.)](?:\s|$)))")
 HTML_ENTITIES = {"<": "&lt;", ">": "&gt;", "~": "&#126;"}
@@ -89,10 +92,14 @@ def find_mistakes(
     category_keys = {category["key"] for category in categories}
     mistakes = []
     for repo, spoons in listed.items():
+        if not spoons:
+            mistakes.append(f"{repo}: has no spoons under it")
         for name, curated in spoons.items():
             if _is_ignored(ignored, repo, name):
                 mistakes.append(f"{repo}: {name} is both listed and ignored")
-            if curated["category"] not in category_keys:
+            if "category" not in curated:
+                mistakes.append(f"{repo}: {name} has no category")
+            elif curated["category"] not in category_keys:
                 mistakes.append(f"{repo}: {name} has unknown category {curated['category']!r}")
             is_kept = "broken" in (_find(catalog, repo, name) or {})
             if not is_kept and (reason := find_breakage(catalog, repo, name)):
@@ -107,7 +114,7 @@ def _slug(title: str) -> str:
 def _escape(text: str) -> str:
     """Manifests are third-party data: show their text literally."""
     escaped = MARKDOWN_RE.sub(lambda m: HTML_ENTITIES.get(m[0], f"\\{m[0]}"), text)
-    return BLOCK_RE.sub(r"\g<0>\\", escaped)
+    return ADDRESS_RE.sub("<!-- -->", BLOCK_RE.sub(r"\g<0>\\", escaped))
 
 
 def _as_sentence(text: str) -> str:
@@ -144,10 +151,17 @@ def build_listing(
         for name, curated in spoons.items()
         if (spoon := _find(catalog, repo, name))
     ]
+
+    def owner_and_name(entry: dict[str, Any]) -> tuple[str, str]:
+        return entry["source"].split("/")[0], entry["name"].lower()
+
     uses = Counter(entry["name"].lower() for entry in entries)
+    owner_uses = Counter(map(owner_and_name, entries))
     for entry in entries:
         if uses[entry["name"].lower()] > 1:
-            entry["display_name"] = f"{entry['source'].split('/')[0]}/{entry['display_name']}"
+            owner = owner_and_name(entry)[0]
+            prefix = entry["source"] if owner_uses[owner_and_name(entry)] > 1 else owner
+            entry["display_name"] = f"{prefix}/{entry['display_name']}"
     entries.sort(key=lambda e: (e["name"].lower(), e["source"].lower()))
 
     return [

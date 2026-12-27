@@ -15,6 +15,7 @@ from typing import Any
 
 MANIFEST_RE = re.compile(r"^(?P<dir>(?:(?:Spoons/)?[^/]+/)?)spoon\.json$")
 EMAIL_RE = re.compile(r"\s*[<(]?[^\s<>()]+@[^\s<>()]+[>)]?")
+CONTROL_RE = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 REQUIRED_FIELDS = ("name", "author", "version", "description")
 # Longer than any real field, and short enough to keep reports and regexes in check.
 MAX_TEXT = 500
@@ -43,11 +44,12 @@ def find_spoons(paths: Iterable[str]) -> list[SpoonLocation]:
     return spoons
 
 
-def _text(value: Any) -> str:
+def clean_text(value: Any) -> str:
+    """Third-party text on a single line, short, and safe to print and encode."""
     if not isinstance(value, str):
         return ""
     # JSON can escape half of a surrogate pair, which can't be written as UTF-8.
-    text = " ".join(value.encode(errors="replace").decode().split())
+    text = " ".join(CONTROL_RE.sub(" ", value).encode(errors="replace").decode().split())
     return text if len(text) <= MAX_TEXT else f"{text[: MAX_TEXT - 1]}…"
 
 
@@ -60,7 +62,7 @@ def parse_manifest(text: str) -> tuple[dict[str, str], tuple[str, ...]]:
     is_object = isinstance(raw, dict)
     data = raw if is_object else {}
 
-    manifest = {field: _text(data.get(field)) for field in REQUIRED_FIELDS}
+    manifest = {field: clean_text(data.get(field)) for field in REQUIRED_FIELDS}
     if is_object:
         problems = tuple(f"spoon.json has no valid {f}" for f in REQUIRED_FIELDS if not manifest[f])
     else:

@@ -68,6 +68,13 @@ def test_disambiguates_spoons_sharing_a_name_with_their_owner():
     assert {e["display_name"] for e in _entries(catalog, listed)} == {"x/Clip", "y/clip"}
 
 
+def test_disambiguates_spoons_sharing_a_name_and_an_owner_with_their_repository():
+    catalog = {name: _repo(name, _spoon("Clip")) for name in ("x/a", "x/b", "y/c")}
+    listed = {name: {"Clip": {"category": "text"}} for name in catalog}
+    names = {e["display_name"] for e in _entries(catalog, listed)}
+    assert names == {"x/a/Clip", "x/b/Clip", "y/Clip"}
+
+
 @pytest.mark.parametrize(
     ("manifest", "expected"),
     [
@@ -76,11 +83,14 @@ def test_disambiguates_spoons_sharing_a_name_with_their_owner():
         ("Really?", "Really?"),
         (
             "See [me](http://evil) <b>*now*</b>",
-            r"See \[me\](http://evil) &lt;b&gt;\*now\*&lt;/b&gt;.",
+            r"See \[me\](http:<!-- -->//evil) &lt;b&gt;\*now\*&lt;/b&gt;.",
         ),
         ("Uses hs_menu and _x_", r"Uses hs_menu and \_x\_."),
         ("~5 minutes", "&#126;5 minutes."),
         ("1.5 times", "1.5 times."),
+        ("See https://evil.example", "See https:<!-- -->//evil.example."),
+        ("See WWW.evil.example", "See WWW<!-- -->.evil.example."),
+        ("Mail me@x.org", "Mail me<!-- -->@x.org."),
     ],
 )
 def test_normalizes_and_escapes_manifest_descriptions(manifest, expected):

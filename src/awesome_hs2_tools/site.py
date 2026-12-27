@@ -5,8 +5,7 @@ from __future__ import annotations
 import shutil
 from typing import Any
 
-from awesome_hs2_tools.generate import env, format_markdown
-from awesome_hs2_tools.listing import build_listing
+from awesome_hs2_tools.generate import env, format_markdown, load_sections
 from awesome_hs2_tools.project import Project
 
 
@@ -18,9 +17,7 @@ def render_pages(sections: list[dict[str, Any]]) -> dict[str, str]:
 
 
 def write_pages(project: Project) -> None:
-    pages = render_pages(
-        build_listing(project.catalog(), project.listed(), project.ignored(), project.categories())
-    )
+    pages = render_pages(load_sections(project))
     output = project.root / "build" / "docs"
     shutil.rmtree(output, ignore_errors=True)
     output.mkdir(parents=True)

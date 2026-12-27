@@ -93,7 +93,7 @@ def test_third_party_text_cannot_mention_people_or_break_out_of_its_code_span(fi
 def test_command_refreshes_the_catalog_and_prints_the_report(project, monkeypatch, capsys):
     current = _catalog("A", "New", "Newer", repo="x/a")
 
-    async def refresh(path, listed_repos):
+    async def refresh(path, listed_repos, _previous):
         assert list(listed_repos) == ["x/a"]
         path.write_text(json.dumps(current))
         return current
@@ -106,7 +106,7 @@ def test_command_refreshes_the_catalog_and_prints_the_report(project, monkeypatc
 
 
 def test_command_prints_nothing_when_there_is_nothing_to_do(project, monkeypatch, capsys):
-    async def refresh(_path, _listed_repos):
+    async def refresh(_path, _listed_repos, _previous):
         return _catalog("A", repo="x/a")
 
     monkeypatch.setattr(cli, "refresh", refresh)
@@ -127,7 +127,7 @@ def test_a_long_report_is_cut_between_lines_to_fit_in_an_issue():
 
 
 def test_command_appends_the_summary_for_the_workflow(project, monkeypatch, tmp_path):
-    async def refresh(_path, _listed):
+    async def refresh(_path, _listed, _previous):
         return _catalog("A", "New", "Newer", repo="x/a", author="Jane")
 
     monkeypatch.setattr(cli, "refresh", refresh)
@@ -141,3 +141,10 @@ def test_command_appends_the_summary_for_the_workflow(project, monkeypatch, tmp_
         "uninstallable=0",
         "authors_changed=false",
     ]
+
+
+def test_a_spoon_that_can_now_be_installed_is_new_again():
+    before = _catalog("Fixed", repo="x/b", problems=["init.js is missing"])
+    after = _catalog("Fixed", repo="x/b")
+    assert summarize(before, after, {}, {})["news"] == "1 new Spoon"
+    assert "## New\n\n- [x/b]" in _report(before, after, listed={})

@@ -76,6 +76,11 @@ def test_a_description_cannot_start_a_block(text):
     assert f"<p>{text}.</p>" in unescape(html)
 
 
+def test_an_address_in_a_description_does_not_become_a_link():
+    page = _pages(description="See https://evil.example, www.evil.example, me@x.org")["text.md"]
+    assert markdown(page).count("<a ") == 1  # the link to the Spoon
+
+
 def test_command_replaces_previously_generated_pages(project):
     stale = project / "build/docs/old.md"
     stale.parent.mkdir(parents=True)

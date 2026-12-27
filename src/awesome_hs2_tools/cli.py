@@ -15,7 +15,7 @@ from awesome_hs2_tools.site import write_pages
 
 def _discover(project: Project, github_output: Path | None = None) -> int:
     previous, listed, ignored = project.catalog(), project.listed(), project.ignored()
-    catalog = asyncio.run(refresh(project.catalog_path, listed))
+    catalog = asyncio.run(refresh(project.catalog_path, listed, previous))
     report = render_report(previous, catalog, listed, ignored, project.categories())
     if report:
         print(report)

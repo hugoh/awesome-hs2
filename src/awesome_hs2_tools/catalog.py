@@ -6,6 +6,7 @@ import asyncio
 import json
 import sys
 from collections.abc import Iterable
+from http import HTTPStatus
 from pathlib import Path
 from typing import Any
 
@@ -13,11 +14,14 @@ from asyncgh import GhError, GhRateLimitError, GitHubClient
 
 from awesome_hs2_tools.http import gh_file, gh_paths, gh_repo, gh_search_topic, parallel_map
 from awesome_hs2_tools.listing import Catalog, Listed, keep_broken
-from awesome_hs2_tools.manifests import SpoonLocation, find_spoons, parse_manifest
+from awesome_hs2_tools.manifests import SpoonLocation, clean_text, find_spoons, parse_manifest
 
 # Hammerspoon's docs recommend hammerspoon2-spoon, but some Spoon repositories
 # only carry the general topic.
 TOPICS = ("hammerspoon2", "hammerspoon2-spoon")
+
+# Each one costs a request, and running out of quota stops the whole refresh.
+MAX_SPOONS_PER_REPO = 100
 
 
 async def _read_spoon(client: GitHubClient, repo: str, location: SpoonLocation) -> dict[str, Any]:
@@ -25,7 +29,7 @@ async def _read_spoon(client: GitHubClient, repo: str, location: SpoonLocation) 
     manifest, problems = parse_manifest(await gh_file(client, repo, manifest_path))
     directory_name = (location.path or repo).rsplit("/", 1)[-1].removesuffix(".spoon2")
     return manifest | {
-        "name": manifest["name"] or directory_name,
+        "name": manifest["name"] or clean_text(directory_name),
         "path": location.path,
         "problems": [*location.problems, *problems],
     }
@@ -36,7 +40,8 @@ async def build_catalog(
 ) -> Catalog:
     """Read every repository under TOPICS, plus listed ones that dropped their topic.
 
-    One that GitHub won't serve keeps its previous entry, if it had one.
+    One that GitHub fails to serve keeps its previous entry, if it had one. One that
+    GitHub blocked for legal reasons doesn't: that is not an outage.
     """
     kept: Catalog = {}
 
@@ -45,7 +50,8 @@ async def build_catalog(
         if error.status_code is None or isinstance(error, GhRateLimitError):
             raise error
         print(f"warning: could not read {name}: {error}", file=sys.stderr)
-        if previous and name in previous:
+        blocked = error.status_code == HTTPStatus.UNAVAILABLE_FOR_LEGAL_REASONS
+        if previous and name in previous and not blocked:
             kept[name] = previous[name]
 
     results = await asyncio.gather(*(gh_search_topic(client, topic) for topic in TOPICS))
@@ -65,7 +71,16 @@ async def build_catalog(
     async def read_repo(name: str) -> list[dict[str, Any]]:
         try:
             locations = find_spoons(await gh_paths(client, name))
-            spoons = [await _read_spoon(client, name, location) for location in locations]
+            if len(locations) > MAX_SPOONS_PER_REPO:
+                print(
+                    f"warning: {name} has {len(locations)} spoons,"
+                    f" reading only the first {MAX_SPOONS_PER_REPO}",
+                    file=sys.stderr,
+                )
+            spoons = [
+                await _read_spoon(client, name, location)
+                for location in locations[:MAX_SPOONS_PER_REPO]
+            ]
         except GhError as error:
             keep_previous(name, error)
             return []
@@ -85,8 +100,7 @@ async def build_catalog(
     return {name: catalog[name] for name in sorted(catalog, key=str.lower)}
 
 
-async def refresh(path: Path, listed: Listed) -> Catalog:
-    previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+async def refresh(path: Path, listed: Listed, previous: Catalog) -> Catalog:
     async with GitHubClient() as client:
         catalog = await build_catalog(client, listed, previous)
     catalog = keep_broken(previous, catalog, listed)

@@ -32,8 +32,13 @@ def _pending_line(catalog: Catalog, repo: str, spoon: dict[str, Any]) -> str:
     return line
 
 
-def _names(catalog: Catalog) -> set[tuple[str, str]]:
-    return {(repo, spoon["name"]) for repo, r in catalog.items() for spoon in r["spoons"]}
+def _key(repo: str, spoon: dict[str, Any]) -> tuple[str, str, bool]:
+    """Includes whether it can be installed, so that a spoon counts as new once fixed."""
+    return repo, spoon["name"], bool(spoon["problems"])
+
+
+def _keys(catalog: Catalog) -> set[tuple[str, str, bool]]:
+    return {_key(repo, spoon) for repo, r in catalog.items() for spoon in r["spoons"]}
 
 
 def _count(number: int, what: str) -> str:
@@ -44,9 +49,9 @@ def summarize(
     previous: Catalog, catalog: Catalog, listed: Listed, ignored: Ignored
 ) -> dict[str, str]:
     """What the workflow acts on. Only counts and flags: no third-party text."""
-    known = _names(previous)
+    known = _keys(previous)
     pending = find_pending(catalog, listed, ignored)
-    new = [spoon for repo, spoon in pending if (repo, spoon["name"]) not in known]
+    new = [spoon for repo, spoon in pending if _key(repo, spoon) not in known]
     uninstallable = [spoon for spoon in new if spoon["problems"]]
     counts = {
         "new Spoon{s}": len(new) - len(uninstallable),
@@ -81,13 +86,13 @@ def render_report(
     categories: list[dict[str, str]],
 ) -> str:
     """Return a Markdown report, or an empty string if nobody needs to act."""
-    known = _names(previous)
+    known = _keys(previous)
     pending = find_pending(catalog, listed, ignored)
     installable = [(repo, spoon) for repo, spoon in pending if not spoon["problems"]]
     broken = [(repo, spoon) for repo, spoon in pending if spoon["problems"]]
 
     def is_new(item: tuple[str, dict[str, Any]]) -> bool:
-        return (item[0], item[1]["name"]) not in known
+        return _key(*item) not in known
 
     to_fix = [
         *find_mistakes(catalog, listed, ignored, categories),

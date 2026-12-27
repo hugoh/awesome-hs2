@@ -28,10 +28,16 @@ class Project:
         return yaml.safe_load((self.root / "data" / name).read_text(encoding="utf-8"))
 
     def catalog(self) -> dict[str, Any]:
-        return json.loads(self.catalog_path.read_text(encoding="utf-8"))
+        path = self.catalog_path
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
     def listed(self) -> dict[str, Any]:
-        return self._yaml("spoons.yaml") or {}
+        """An entry left empty is an empty mapping, for `find_mistakes` to report."""
+        repos = self._yaml("spoons.yaml") or {}
+        return {
+            repo: {name: curated or {} for name, curated in (spoons or {}).items()}
+            for repo, spoons in repos.items()
+        }
 
     def ignored(self) -> dict[str, Any]:
         return self._yaml("ignored.yaml") or {}

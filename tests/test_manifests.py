@@ -59,6 +59,11 @@ def test_collapses_whitespace_in_text_fields():
     assert manifest["description"] == "Does foo."
 
 
+def test_removes_control_characters():
+    manifest, _ = parse_manifest(json.dumps(VALID | {"description": "Does\x1b[31m \x9bfoo.\x00"}))
+    assert manifest["description"] == "Does [31m foo."
+
+
 @pytest.mark.parametrize(
     ("author", "expected"),
     [

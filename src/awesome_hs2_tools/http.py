@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import sys
 from collections.abc import Awaitable, Callable, Iterable
 from http import HTTPStatus
 from typing import Any
@@ -55,7 +54,8 @@ async def gh_paths(client: GitHubClient, repo: str) -> list[str]:
             return []
         raise
     if data["truncated"]:
-        print(f"warning: {repo} is too large to list fully", file=sys.stderr)
+        # A partial list would make the spoons left out look unpublished.
+        raise GhError(f"{repo} is too large to list fully", status_code=HTTPStatus.OK)
     return [item["path"] for item in data["tree"] if item["type"] == "blob"]
 
 
