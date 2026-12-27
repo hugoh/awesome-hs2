@@ -45,7 +45,11 @@ def github(monkeypatch):
     async def file(_client, repo, path):
         return files[repo][path]
 
+    async def deleted(_client, _repo):
+        return None
+
     monkeypatch.setattr(catalog, "gh_search_topic", search)
+    monkeypatch.setattr(catalog, "gh_repo", deleted)
     monkeypatch.setattr(catalog, "gh_paths", paths)
     monkeypatch.setattr(catalog, "gh_file", file)
     return files
