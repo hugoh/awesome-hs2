@@ -689,6 +689,33 @@
       }
     ]
   },
+  "nimbling/Hammerspoon2": {
+    "url": "https://github.com/nimbling/Hammerspoon2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "FolderDash",
+        "author": "Herman",
+        "description": "Favorites, recent folders and Finder-window picking beside Open and Save dialogs.",
+        "path": "FolderDash.spoon2",
+        "problems": []
+      },
+      {
+        "name": "KeyCast",
+        "author": "Herman",
+        "description": "Shows the keys and words you type on screen, for demos and recordings.",
+        "path": "KeyCast.spoon2",
+        "problems": []
+      },
+      {
+        "name": "NetStatus",
+        "author": "Herman",
+        "description": "A thin line across the top of the screen that shows whether you are online, slow or offline.",
+        "path": "NetStatus.spoon2",
+        "problems": []
+      }
+    ]
+  },
   "treyg/hs2-spoons": {
     "url": "https://github.com/treyg/hs2-spoons",
     "archived": false,

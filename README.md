@@ -2,7 +2,7 @@
 
 > A directory of Spoons for [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 ## Contents
 
@@ -76,6 +76,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 ## App Integrations
 
 - [Capture2Todoist](https://github.com/hugoh/Capture2Todoist.spoon2) - Turns the Fastmail message, Obsidian note or web page you have open into a Todoist task.
+- [FolderDash](https://github.com/nimbling/Hammerspoon2/tree/HEAD/FolderDash.spoon2) - Favorites, recent folders and Finder-window picking beside Open and Save dialogs. From `nimbling/Hammerspoon2`.
 - [hs_appleMusic-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_appleMusic-gt.spoon2) - Controls Apple Music playback, volume and track information, and plays albums from a curated list (experimental). From `dmgerman/hammer2spoons`.
 - [Reminder](https://github.com/blagerweij/Spoons2/tree/HEAD/Reminder.spoon2) - Hotkey to create a new reminder in Reminders. From `blagerweij/Spoons2`.
 - [Slack](https://github.com/blagerweij/Spoons2/tree/HEAD/Slack.spoon2) - Hotkey to jump to a Slack channel from any application. From `blagerweij/Spoons2`.
@@ -88,6 +89,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [FadeLogo](https://github.com/hirendra/hammerspoon2-config/tree/HEAD/Spoons/FadeLogo.spoon2) - Fades and zooms the Hammerspoon 2 app icon at config startup. From `hirendra/hammerspoon2-config`.
 - [FocusBorder](https://github.com/cmsj/Spoons2/tree/HEAD/FocusBorder.spoon2) - Draws a coloured border around the focused window. From `cmsj/Spoons2`.
 - [FocusFlash](https://github.com/treyg/hs2-spoons/tree/HEAD/FocusFlash.spoon2) - Flashes a brief glass edge around a window, to show where focus landed. From `treyg/hs2-spoons`.
+- [KeyCast](https://github.com/nimbling/Hammerspoon2/tree/HEAD/KeyCast.spoon2) - Shows the keys and words you type on screen, for demos and recordings. From `nimbling/Hammerspoon2`.
 - [Mouse](https://github.com/blagerweij/Spoons2/tree/HEAD/Mouse.spoon2) - Find the mouse pointer: press ctrl-alt-cmd-M to draw ping rings around it. From `blagerweij/Spoons2`.
 - [MouseCircle](https://github.com/cmsj/Spoons2/tree/HEAD/MouseCircle.spoon2) - Animated effect that shows where the mouse pointer is. From `cmsj/Spoons2`.
 - [Presentify](https://github.com/blagerweij/Spoons2/tree/HEAD/Presentify.spoon2) - Presentation tools: draw on screen, spotlight and highlight the mouse. From `blagerweij/Spoons2`.
@@ -104,6 +106,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [hs_usbc-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_usbc-gt.spoon2) - Reports what each connected USB-C cable can do, and the power, data and video links in use. From `dmgerman/hammer2spoons`.
 - [KeepAwake](https://github.com/treyg/hs2-spoons/tree/HEAD/KeepAwake.spoon2) - Keeps the Mac and its display awake, for a while or until you turn it off. From `treyg/hs2-spoons`.
 - [MacWatcher](https://github.com/hugoh/MacWatcher.spoon2) - Runs commands on sleep, wake, Wi-Fi and appearance changes.
+- [NetStatus](https://github.com/nimbling/Hammerspoon2/tree/HEAD/NetStatus.spoon2) - A thin line across the top of the screen that shows whether you are online, slow or offline. From `nimbling/Hammerspoon2`.
 - [Notification](https://github.com/m-j-r/spoons2/tree/HEAD/Notification.spoon2) - Reports notifications from other apps, and lets you filter and subscribe to them. From `m-j-r/spoons2`.
 - [ProcessWatcher](https://github.com/hugoh/ProcessWatcher.spoon2) - Alerts on processes that hog CPU or memory.
 - [RangeLock](https://github.com/hugoh/RangeLock.spoon2) - Lock the Mac when your Bluetooth devices go out of range.

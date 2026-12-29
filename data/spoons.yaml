@@ -164,6 +164,13 @@ m-j-r/spoons2:
 nijaba/windOh:
   windOh:
     category: windows
+nimbling/Hammerspoon2:
+  FolderDash:
+    category: apps
+  KeyCast:
+    category: screen
+  NetStatus:
+    category: system
 treyg/hs2-spoons:
   ClipboardHistory:
     category: text
