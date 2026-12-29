@@ -132,6 +132,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [ConfigReloader](https://github.com/cmsj/Spoons2/tree/HEAD/ConfigReloader.spoon2) - Reloads your config when its files change. From `cmsj/Spoons2`.
 - [GridCraft](https://github.com/hirendra/hammerspoon2-config/tree/HEAD/Spoons/GridCraft.spoon2) - Canvas-based action grids inspired by StarCraft II Grid Hotkeys. From `hirendra/hammerspoon2-config`.
 - [ModifiersBinding](https://github.com/blagerweij/Spoons2/tree/HEAD/ModifiersBinding.spoon2) - Run a function when a modifier key (ctrl, alt, cmd, shift) is pressed 2x or 3x in a row. From `blagerweij/Spoons2`.
+- [RuleEngine](https://github.com/0x3444ac53/hs2-RuleEngine/tree/HEAD/RuleEngine.spoon2) - A declarative, event-driven automation engine. From `0x3444ac53/hs2-RuleEngine`.
 
 ## Contributing
 

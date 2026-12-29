@@ -1,6 +1,9 @@
 # The spoons on the list: repository, then spoon name as in its spoon.json.
 # `category` is a key from categories.yaml. `description` is optional Markdown that
 # replaces the one from spoon.json. Run `mise run generate` after editing.
+0x3444ac53/hs2-RuleEngine:
+  RuleEngine:
+    category: building-blocks
 asp55/MSTeams.spoon2:
   MSTeams:
     category: audio
