@@ -650,6 +650,19 @@
       }
     ]
   },
+  "hugoh/ScreenshotTrim.spoon2": {
+    "url": "https://github.com/hugoh/ScreenshotTrim.spoon2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "ScreenshotTrim",
+        "author": "Hugo Haas",
+        "description": "Takes screenshots and trims their plain borders before copying them",
+        "path": "",
+        "problems": []
+      }
+    ]
+  },
   "hugoh/TeamsControl.spoon2": {
     "url": "https://github.com/hugoh/TeamsControl.spoon2",
     "archived": false,
@@ -658,6 +671,19 @@
         "name": "TeamsControl",
         "author": "Hugo Haas",
         "description": "Toggle the Microsoft Teams microphone from any app, and see whether it worked",
+        "path": "",
+        "problems": []
+      }
+    ]
+  },
+  "hugoh/TextCapture.spoon2": {
+    "url": "https://github.com/hugoh/TextCapture.spoon2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "TextCapture",
+        "author": "Hugo Haas",
+        "description": "Copies the text in an area of the screen that you select",
         "path": "",
         "problems": []
       }
@@ -725,6 +751,52 @@
         "author": "Herman",
         "description": "A thin line across the top of the screen that shows whether you are online, slow or offline.",
         "path": "NetStatus.spoon2",
+        "problems": []
+      },
+      {
+        "name": "NimbleSync",
+        "author": "Herman",
+        "description": "Keeps a folder in sync with Dropbox from the menu bar, with a choice of folders and share links from Finder.",
+        "path": "NimbleSync.spoon2",
+        "problems": []
+      }
+    ]
+  },
+  "saemeon/CommandLayer.spoon2": {
+    "url": "https://github.com/saemeon/CommandLayer.spoon2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "CommandLayer",
+        "author": "Simon Niederberger",
+        "description": "A keyboard launcher shaped like VS Code's command palette: apps, files, windows, tabs, menu items and commands.",
+        "path": "CommandLayer.spoon2",
+        "problems": []
+      }
+    ]
+  },
+  "similegian/DockDots": {
+    "url": "https://github.com/similegian/DockDots",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "DockDots",
+        "author": "Simi Legian",
+        "description": "Draws bright dots beside running apps in the Dock, so they are easy to spot on a dark desktop.",
+        "path": "DockDots.spoon2",
+        "problems": []
+      }
+    ]
+  },
+  "similegian/TapeBar": {
+    "url": "https://github.com/similegian/TapeBar",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "TapeBar",
+        "author": "Simi Legian",
+        "description": "Any app. Any microphone. One recording. Free, open-source audio recorder for Hammerspoon 2.",
+        "path": "TapeBar.spoon2",
         "problems": []
       }
     ]
