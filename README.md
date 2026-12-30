@@ -2,7 +2,7 @@
 
 > A directory of Spoons for [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2).
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Contents
 
@@ -39,6 +39,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [AppHotkeys](https://github.com/cmsj/Spoons2/tree/HEAD/AppHotkeys.spoon2) - Hotkeys that launch, focus or hide your favourite apps. From `cmsj/Spoons2`.
 - [AppLauncher](https://github.com/hugoh/AppLauncher.spoon2) - Hotkeys that launch or focus apps, open files or URLs, or run functions.
 - [AppSpecificHotkeys](https://github.com/hugoh/AppSpecificHotkeys.spoon2) - Hotkeys that work only while a given app is in front.
+- [CommandLayer](https://github.com/saemeon/CommandLayer.spoon2/tree/HEAD/CommandLayer.spoon2) - A keyboard launcher shaped like VS Code's command palette: apps, files, windows, tabs, menu items and commands. From `saemeon/CommandLayer.spoon2`.
 - [hs_interactive-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_interactive-gt.spoon2) - Defines named commands and runs them from hotkeys or a chooser, like Emacs's `M-x`. From `dmgerman/hammer2spoons`.
 - [hs_menu-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_menu-gt.spoon2) - On-screen menus of commands and submenus, each option selected by a letter. From `dmgerman/hammer2spoons`.
 - [hs_streamdeckMenus-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_streamdeckMenus-gt.spoon2) - Shows `hs_menu-gt` menus on Elgato Stream Deck hardware. From `dmgerman/hammer2spoons`.
@@ -60,6 +61,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [OTP](https://github.com/cmsj/Spoons2/tree/HEAD/OTP.spoon2) - Copies TOTP/HOTP one-time codes to the pasteboard. From `cmsj/Spoons2`.
 - [PopMenu](https://github.com/cowcfj/PopMenu.spoon2/tree/HEAD/PopMenu.spoon2) - Shows a PopClip-style menu of actions for the selected text, such as search, translate, copy as Markdown or change case. From `cowcfj/PopMenu.spoon2`.
 - [Snippets](https://github.com/treyg/hs2-spoons/tree/HEAD/Snippets.spoon2) - Text expansion that types real keystrokes, so it works in terminals too. From `treyg/hs2-spoons`.
+- [TextCapture](https://github.com/hugoh/TextCapture.spoon2) - Copies the text in an area of the screen that you select.
 - [TypeSafariURL](https://github.com/cmsj/Spoons2/tree/HEAD/TypeSafariURL.spoon2) - Types the URL of Safari's frontmost document as keystrokes. From `cmsj/Spoons2`.
 
 ## Audio & Meetings
@@ -70,6 +72,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [MSTeams](https://github.com/asp55/MSTeams.spoon2) - Interacts with Microsoft Teams through its local WebSocket API.
 - [Mute](https://github.com/blagerweij/Spoons2/tree/HEAD/Mute.spoon2) - Toggle microphone mute, also in Zoom and Teams. From `blagerweij/Spoons2`.
 - [SpeakerUnbrick](https://github.com/cmsj/Spoons2/tree/HEAD/SpeakerUnbrick.spoon2) - Wakes up audio devices that go silent after sleep. From `cmsj/Spoons2`.
+- [TapeBar](https://github.com/similegian/TapeBar/tree/HEAD/TapeBar.spoon2) - Records system audio, one app, the microphone or both sides of a call from the menu bar. From `similegian/TapeBar`.
 - [TeamsControl](https://github.com/hugoh/TeamsControl.spoon2) - Toggle the Microsoft Teams microphone from any app, and see whether it worked.
 - [WatchForMeeting](https://github.com/asp55/WatchForMeeting.spoon2) - Reports whether you are in a Zoom or Microsoft Teams call, and whether you are muted, on camera or sharing your screen.
 
@@ -78,6 +81,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [Capture2Todoist](https://github.com/hugoh/Capture2Todoist.spoon2) - Turns the Fastmail message, Obsidian note or web page you have open into a Todoist task.
 - [FolderDash](https://github.com/nimbling/Hammerspoon2/tree/HEAD/FolderDash.spoon2) - Favorites, recent folders and Finder-window picking beside Open and Save dialogs. From `nimbling/Hammerspoon2`.
 - [hs_appleMusic-gt](https://github.com/dmgerman/hammer2spoons/tree/HEAD/Spoons/hs_appleMusic-gt.spoon2) - Controls Apple Music playback, volume and track information, and plays albums from a curated list (experimental). From `dmgerman/hammer2spoons`.
+- [NimbleSync](https://github.com/nimbling/Hammerspoon2/tree/HEAD/NimbleSync.spoon2) - Keeps a folder in sync with Dropbox from the menu bar, with a choice of folders and share links from Finder. From `nimbling/Hammerspoon2`.
 - [Reminder](https://github.com/blagerweij/Spoons2/tree/HEAD/Reminder.spoon2) - Hotkey to create a new reminder in Reminders. From `blagerweij/Spoons2`.
 - [Slack](https://github.com/blagerweij/Spoons2/tree/HEAD/Slack.spoon2) - Hotkey to jump to a Slack channel from any application. From `blagerweij/Spoons2`.
 - [Spotify](https://github.com/blagerweij/Spoons2/tree/HEAD/Spotify.spoon2) - Hotkey to play or pause Spotify. From `blagerweij/Spoons2`.
@@ -86,6 +90,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 ## Screen & Pointer
 
 - [ColorPicker](https://github.com/treyg/hs2-spoons/tree/HEAD/ColorPicker.spoon2) - Picks a color anywhere on screen with the macOS color picker magnifier, and copies it as #RRGGBB. From `treyg/hs2-spoons`.
+- [DockDots](https://github.com/similegian/DockDots/tree/HEAD/DockDots.spoon2) - Draws bright dots beside running apps in the Dock, so they are easy to spot on a dark desktop. From `similegian/DockDots`.
 - [FadeLogo](https://github.com/hirendra/hammerspoon2-config/tree/HEAD/Spoons/FadeLogo.spoon2) - Fades and zooms the Hammerspoon 2 app icon at config startup. From `hirendra/hammerspoon2-config`.
 - [FocusBorder](https://github.com/cmsj/Spoons2/tree/HEAD/FocusBorder.spoon2) - Draws a coloured border around the focused window. From `cmsj/Spoons2`.
 - [FocusFlash](https://github.com/treyg/hs2-spoons/tree/HEAD/FocusFlash.spoon2) - Flashes a brief glass edge around a window, to show where focus landed. From `treyg/hs2-spoons`.
@@ -94,6 +99,7 @@ Each Spoon's page has its install instructions. For how Spoons work in general, 
 - [MouseCircle](https://github.com/cmsj/Spoons2/tree/HEAD/MouseCircle.spoon2) - Animated effect that shows where the mouse pointer is. From `cmsj/Spoons2`.
 - [Presentify](https://github.com/blagerweij/Spoons2/tree/HEAD/Presentify.spoon2) - Presentation tools: draw on screen, spotlight and highlight the mouse. From `blagerweij/Spoons2`.
 - [RoundedCorners](https://github.com/cmsj/Spoons2/tree/HEAD/RoundedCorners.spoon2) - Rounds the corners of every screen. From `cmsj/Spoons2`.
+- [ScreenshotTrim](https://github.com/hugoh/ScreenshotTrim.spoon2) - Takes screenshots and trims their plain borders before copying them.
 
 ## System & Monitoring
 

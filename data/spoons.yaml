@@ -154,9 +154,15 @@ hugoh/ProcessWatcher.spoon2:
 hugoh/RangeLock.spoon2:
   RangeLock:
     category: system
+hugoh/ScreenshotTrim.spoon2:
+  ScreenshotTrim:
+    category: screen
 hugoh/TeamsControl.spoon2:
   TeamsControl:
     category: audio
+hugoh/TextCapture.spoon2:
+  TextCapture:
+    category: text
 IZakirzyanov/quake-apps:
   QuakeApps:
     category: launchers
@@ -174,6 +180,18 @@ nimbling/Hammerspoon2:
     category: screen
   NetStatus:
     category: system
+  NimbleSync:
+    category: apps
+saemeon/CommandLayer.spoon2:
+  CommandLayer:
+    category: launchers
+similegian/DockDots:
+  DockDots:
+    category: screen
+similegian/TapeBar:
+  TapeBar:
+    category: audio
+    description: "Records system audio, one app, the microphone or both sides of a call from the menu bar."
 treyg/hs2-spoons:
   ClipboardHistory:
     category: text
