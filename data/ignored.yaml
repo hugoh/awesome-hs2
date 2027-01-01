@@ -8,3 +8,6 @@ hirendra/hammerspoon2-config:
   Layouts: Needs a GridCraft object and grid configuration passed in by its own config.
   ModalMgr: Framework for its own config's Super key, with nothing to use on its own.
   WinWin: Needs a GridCraft object and grid configuration passed in by its own config.
+jncl/hs2-spoons:
+  Example: Unmodified example from Hammerspoon/Spoons2Template.
+  TypeScriptExample: Unmodified example from Hammerspoon/Spoons2Template.
