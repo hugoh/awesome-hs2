@@ -12,6 +12,19 @@
       }
     ]
   },
+  "akselerando/spoons": {
+    "url": "https://github.com/akselerando/spoons",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "MissionControlClose",
+        "author": "akselerando",
+        "description": "Close the window under the pointer in Mission Control by pressing W.",
+        "path": "MissionControlClose.spoon2",
+        "problems": []
+      }
+    ]
+  },
   "asp55/MSTeams.spoon2": {
     "url": "https://github.com/asp55/MSTeams.spoon2",
     "archived": false,
@@ -422,6 +435,20 @@
     "archived": false,
     "spoons": [
       {
+        "name": "BrowserTabs",
+        "author": "Hiren",
+        "description": "A searchable list of every open Chrome and Safari tab: choose one to switch to it.",
+        "path": "Spoons/BrowserTabs.spoon2",
+        "problems": []
+      },
+      {
+        "name": "ClearNotifications",
+        "author": "Hiren",
+        "description": "Dismisses every notification on screen with one chord.",
+        "path": "Spoons/ClearNotifications.spoon2",
+        "problems": []
+      },
+      {
         "name": "Clipboard",
         "author": "Hiren",
         "description": "Clipboard history as a GridCraft grid: one key per entry copies it again; the last row clears the history.",
@@ -454,6 +481,13 @@
         "author": "Hiren Hindocha; Hammerspoon 2 port",
         "description": "F18 window-tiling overlay with v1 8x5 cell labels (double-tap F3).",
         "path": "Spoons/GridTile.spoon2",
+        "problems": []
+      },
+      {
+        "name": "KeyDisplay",
+        "author": "Hiren",
+        "description": "Shows the keys you press on screen, for screen recordings.",
+        "path": "Spoons/KeyDisplay.spoon2",
         "problems": []
       },
       {
@@ -702,6 +736,26 @@
       }
     ]
   },
+  "jncl/hs2-spoons": {
+    "url": "https://github.com/jncl/hs2-spoons",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "Example",
+        "author": "The Hammerspoon Team",
+        "description": "Reminds you to take a break every so often.",
+        "path": "Example.spoon2",
+        "problems": []
+      },
+      {
+        "name": "TypeScriptExample",
+        "author": "The Hammerspoon Team",
+        "description": "Moves the focused window to half of its screen. Written in TypeScript.",
+        "path": "TypeScriptExample.spoon2",
+        "problems": []
+      }
+    ]
+  },
   "m-j-r/spoons2": {
     "url": "https://github.com/m-j-r/spoons2",
     "archived": false,
@@ -711,6 +765,26 @@
         "author": "Matthew Richmond",
         "description": "Reports notifications from other apps, and lets you filter and subscribe to them like hs.windowfilter does for windows.",
         "path": "Notification.spoon2",
+        "problems": []
+      }
+    ]
+  },
+  "mkozjak/spoons2": {
+    "url": "https://github.com/mkozjak/spoons2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "AppShortcuts",
+        "author": "Mario Kozjak",
+        "description": "System-wide Option + H/L word movement, Option + J/K vertical arrows, and Terminal tab reordering.",
+        "path": "AppShortcuts.spoon2",
+        "problems": []
+      },
+      {
+        "name": "TrackpadGestures",
+        "author": "Mario Kozjak",
+        "description": "Configurable actions for three-finger trackpad gestures.",
+        "path": "TrackpadGestures.spoon2",
         "problems": []
       }
     ]
@@ -771,6 +845,82 @@
         "author": "Simon Niederberger",
         "description": "A keyboard launcher shaped like VS Code's command palette: apps, files, windows, tabs, menu items and commands.",
         "path": "CommandLayer.spoon2",
+        "problems": []
+      }
+    ]
+  },
+  "saemeon/Spoons2": {
+    "url": "https://github.com/saemeon/Spoons2",
+    "archived": false,
+    "spoons": [
+      {
+        "name": "AutoQuit",
+        "author": "Simon Niederberger",
+        "description": "Quits the apps you name when you have not used them for some minutes.",
+        "path": "AutoQuit.spoon2",
+        "problems": []
+      },
+      {
+        "name": "CanvasElements",
+        "author": "Simon Niederberger",
+        "description": "Texts, icons, key caps, bars and boxes to draw on the screen with, in rows and columns.",
+        "path": "CanvasElements.spoon2",
+        "problems": []
+      },
+      {
+        "name": "KeyboardLock",
+        "author": "Simon Niederberger",
+        "description": "Blocks the keyboard for some seconds, so that you can clean it.",
+        "path": "KeyboardLock.spoon2",
+        "problems": []
+      },
+      {
+        "name": "KeyPanel",
+        "author": "Simon Niederberger",
+        "description": "A panel of tiles, each picked with one key, to build menus and key guides with.",
+        "path": "KeyPanel.spoon2",
+        "problems": []
+      },
+      {
+        "name": "MediaStack",
+        "author": "Simon Niederberger",
+        "description": "Asks Plex, qBittorrent, Radarr and Sonarr what is there, what is downloading and what comes next.",
+        "path": "MediaStack.spoon2",
+        "problems": []
+      },
+      {
+        "name": "RichChooser",
+        "author": "Simon Niederberger",
+        "description": "A richer version of Hammerspoon's chooser: a list with a search field, whose look you can configure and extend.",
+        "path": "RichChooser.spoon2",
+        "problems": []
+      },
+      {
+        "name": "ScreenEffects",
+        "author": "Simon Niederberger",
+        "description": "37 effects over the screen: confetti, weather, animals, a disco, broken glass, beer, a banner with your text.",
+        "path": "ScreenEffects.spoon2",
+        "problems": []
+      },
+      {
+        "name": "Timers",
+        "author": "Simon Niederberger",
+        "description": "Countdown timers with names, several at once, and Pomodoro rounds, in the menu bar.",
+        "path": "Timers.spoon2",
+        "problems": []
+      },
+      {
+        "name": "VoiceInput",
+        "author": "Simon Niederberger",
+        "description": "Listens to speech in one or more languages and gives back the text, on this Mac.",
+        "path": "VoiceInput.spoon2",
+        "problems": []
+      },
+      {
+        "name": "WiiM",
+        "author": "Simon Niederberger",
+        "description": "Finds WiiM network speakers and streamers, reads what they play and steers them.",
+        "path": "WiiM.spoon2",
         "problems": []
       }
     ]
