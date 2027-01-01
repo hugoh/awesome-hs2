@@ -4,6 +4,9 @@
 0x3444ac53/hs2-RuleEngine:
   RuleEngine:
     category: building-blocks
+akselerando/spoons:
+  MissionControlClose:
+    category: windows
 asp55/MSTeams.spoon2:
   MSTeams:
     category: audio
@@ -107,12 +110,18 @@ dmgerman/hammer2spoons:
   hs_window-gt:
     category: windows
 hirendra/hammerspoon2-config:
+  BrowserTabs:
+    category: launchers
+  ClearNotifications:
+    category: system
   Coffee:
     category: system
   FadeLogo:
     category: screen
   GridCraft:
     category: building-blocks
+  KeyDisplay:
+    category: screen
   KSheet:
     category: launchers
     description: "Shows a sheet of the frontmost app's menu keyboard shortcuts with Alt+S."
@@ -185,6 +194,27 @@ nimbling/Hammerspoon2:
 saemeon/CommandLayer.spoon2:
   CommandLayer:
     category: launchers
+saemeon/Spoons2:
+  AutoQuit:
+    category: system
+  CanvasElements:
+    category: building-blocks
+  KeyboardLock:
+    category: system
+  KeyPanel:
+    category: building-blocks
+  MediaStack:
+    category: apps
+  RichChooser:
+    category: building-blocks
+  ScreenEffects:
+    category: screen
+  Timers:
+    category: system
+  VoiceInput:
+    category: building-blocks
+  WiiM:
+    category: apps
 similegian/DockDots:
   DockDots:
     category: screen
